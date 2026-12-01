@@ -3,7 +3,7 @@ import Link from "next/link";
 type ButtonProps = {
   href: string;
   children: React.ReactNode;
-  variant?: "primary" | "outline" | "text";
+  variant?: "primary" | "outline" | "dark" | "text";
   external?: boolean;
   className?: string;
 };
@@ -16,27 +16,19 @@ export function Button({
   className = "",
 }: ButtonProps) {
   const base =
-    "inline-flex items-center justify-center gap-2 text-sm tracking-wider uppercase transition-all duration-300 font-medium";
+    "inline-flex items-center justify-center gap-2 transition-colors duration-200 font-medium";
 
   const variants = {
-    primary:
-      "px-8 py-3.5 bg-gold text-primary-dark hover:bg-gold-light btn-glow shadow-[0_2px_12px_rgba(201,162,39,0.15)]",
+    primary: "px-7 py-3.5 bg-gold text-primary hover:bg-gold-light",
     outline:
-      "px-8 py-3.5 border border-gold text-gold hover:bg-gold hover:text-primary-dark hover:shadow-[0_4px_20px_rgba(201,162,39,0.2)]",
-    text: "text-gold hover:text-gold-light group",
+      "px-7 py-3.5 border border-border-light text-bone hover:border-gold hover:text-gold-light",
+    dark: "px-7 py-3.5 bg-primary text-bone hover:bg-primary-light",
+    text: "arrow-link",
   };
 
   const classes = `${base} ${variants[variant]} ${className}`;
 
-  const arrow =
-    variant === "text" ? (
-      <span
-        aria-hidden="true"
-        className="inline-block transition-transform duration-300 group-hover:translate-x-1"
-      >
-        &rarr;
-      </span>
-    ) : null;
+  const arrow = null;
 
   if (external) {
     return (

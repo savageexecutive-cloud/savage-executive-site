@@ -23,11 +23,10 @@ const sourceSans = Source_Sans_3({
 
 export const metadata: Metadata = {
   title: {
-    default: "Savage Executive | Steve Smith — Fractional COO/CFO",
+    default: "Savage Executive | Wisdom for the weight you carry",
     template: "%s | Savage Executive",
   },
-  description:
-    "I help faith-driven CEOs and ministry leaders build organizations that thrive — financially sound, operationally excellent, and grounded in timeless wisdom.",
+  description: SITE.description,
   metadataBase: new URL("https://savageexecutive.com"),
   openGraph: {
     type: "website",
@@ -35,10 +34,10 @@ export const metadata: Metadata = {
     siteName: "Savage Executive",
     images: [
       {
-        url: "/api/og?title=Savage%20Executive&subtitle=Lead%20with%20Clarity.%20Build%20with%20Strategy.%20Multiply%20What%20Matters.",
+        url: "/api/og?title=Savage%20Executive&subtitle=Wisdom%20for%20the%20weight%20you%20carry.",
         width: 1200,
         height: 630,
-        alt: "Savage Executive — Steve Smith, Fractional COO/CFO",
+        alt: "Savage Executive, Steve Smith",
       },
     ],
   },
@@ -58,7 +57,7 @@ export default function RootLayout({
       lang="en"
       className={`${cormorant.variable} ${sourceSans.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-primary text-white font-body">
+      <body className="min-h-full flex flex-col bg-primary text-bone font-body">
         <GoogleAnalytics gaId={SITE.ga4Id} />
         <JsonLd
           data={{
@@ -71,7 +70,7 @@ export default function RootLayout({
             founder: {
               "@type": "Person",
               name: "Steve Smith",
-              jobTitle: "Fractional COO/CFO",
+              jobTitle: "COO and Executive Pastor",
               url: `${SITE.url}/about`,
             },
             sameAs: [

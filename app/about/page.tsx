@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { QuoteBlock } from "@/components/ui/QuoteBlock";
-import { Reveal } from "@/components/ui/Reveal";
+import { StatBar } from "@/components/ui/StatBar";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "About Steve Smith",
   description:
-    "Fractional COO/CFO helping faith-driven leaders build organizations that last — with financial clarity, operational excellence, and wisdom that actually works.",
+    "COO and Executive Pastor Steve Smith on leading the week before the week leads you, with field notes from running a church and a school.",
 };
 
 const credentials = [
@@ -53,27 +53,6 @@ const credentials = [
   },
 ];
 
-const differentiators = [
-  {
-    title: "Practitioner, not theorist",
-    description:
-      "I run a 160-person organization. I face the same pressures you do.",
-  },
-  {
-    title: "Partner, not consultant",
-    description:
-      "I don't analyze and leave. I stay in your corner month after month.",
-  },
-  {
-    title: "Clarity over complexity",
-    description: "The goal is simplicity on the other side of complexity.",
-  },
-  {
-    title: "Biblical wisdom, naturally applied",
-    description: "Not preachy. Not forced. Just ancient wisdom that works.",
-  },
-];
-
 const proverbs = [
   {
     reference: "Proverbs 27:23",
@@ -89,6 +68,21 @@ const proverbs = [
   },
 ];
 
+const convictions = [
+  {
+    label: "Serve the vision",
+    text: "Great organizations need someone who casts the vision and someone who makes it work on Monday. I have the privilege of doing the second job for leaders I believe in.",
+  },
+  {
+    label: "Know the numbers",
+    text: "A budget is a plan with a conscience. I bring financial discipline and plain reporting to the people who own the decisions, so a yes is a real yes.",
+  },
+  {
+    label: "Build the bench",
+    text: "Eleven consecutive years under budget is the work of a whole team. My favorite result is watching leaders I serve with carry more than they thought they could.",
+  },
+];
+
 export default function AboutPage() {
   return (
     <>
@@ -97,7 +91,7 @@ export default function AboutPage() {
           "@context": "https://schema.org",
           "@type": "Person",
           name: "Steve Smith",
-          jobTitle: "Fractional COO/CFO",
+          jobTitle: "COO and Executive Pastor",
           url: `${SITE.url}/about`,
           image: `${SITE.url}/images/steve-headshot.jpeg`,
           worksFor: {
@@ -105,7 +99,7 @@ export default function AboutPage() {
             name: "Rosedale Ministries",
           },
           description:
-            "Fractional COO/CFO helping faith-driven leaders build organizations that last — with financial clarity, operational excellence, and wisdom that actually works.",
+            "COO and Executive Pastor Steve Smith on leading the week before the week leads you, with field notes from running a church and a school.",
           knowsAbout: [
             "Financial Strategy",
             "Operational Excellence",
@@ -119,241 +113,111 @@ export default function AboutPage() {
           ],
         }}
       />
-      {/* Hero */}
-      <section className="pt-32 pb-28">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
-            <Reveal animation="slide-left">
-              <div className="relative aspect-[4/5] max-w-md rounded-sm overflow-hidden shadow-2xl shadow-black/50">
+      <section className="relative overflow-hidden pt-32 lg:pt-28">
+        <div className="wrap grid lg:grid-cols-12 items-end gap-10">
+          <div className="lg:col-span-7 lg:py-20 settle">
+            <h1 className="display-xl text-bone">Steve Smith</h1>
+            <p className="display-md italic text-gold mt-5">
+              COO and Executive Pastor, Rosedale Ministries
+            </p>
+            <p className="lede mt-9 max-w-xl">
+              I run the operations of a church and a school, and I write down
+              what the work is teaching me.
+            </p>
+          </div>
+          <div className="lg:col-span-5 flex lg:justify-end">
+            <div className="portrait w-full max-w-[34rem]">
                 <Image
                   src="/images/steve-headshot.jpeg"
-                  alt="Steve Smith"
+                  alt="Steve Smith speaking"
                   fill
+                  sizes="(min-width: 1024px) 544px, 90vw"
                   className="object-cover"
                   priority
                 />
-                {/* Gold corner accent */}
-                <div className="absolute top-0 left-0 w-16 h-16">
-                  <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-gold/60 to-transparent" />
-                  <div className="absolute top-0 left-0 h-full w-[2px] bg-gradient-to-b from-gold/60 to-transparent" />
-                </div>
               </div>
-            </Reveal>
-
-            <Reveal delay={200}>
-              <div>
-                <span className="gold-line mb-6" />
-                <h1 className="text-5xl md:text-6xl font-display text-white">
-                  Steve Smith
-                </h1>
-                <p className="mt-3 text-gold italic font-display text-xl">
-                  COO, Rosedale Ministries &middot; Fractional COO/CFO &middot;
-                  Host, The Savage Executive Podcast
-                </p>
-                <p className="mt-6 text-lg text-white/70 leading-relaxed">
-                  I help faith-driven leaders build organizations that
-                  last&mdash;with financial clarity, operational excellence, and
-                  wisdom that actually works.
-                </p>
-                <p className="mt-4 text-white/60 leading-relaxed">
-                  For over 26 years, I&apos;ve been in the trenches of business
-                  and ministry leadership. Fifteen years in sales taught me how
-                  to generate revenue. Eleven years running multi-entity
-                  operations have taught me how to manage complexity, and what
-                  becomes possible when a good team combines discipline with
-                  wisdom.
-                </p>
-                <p className="mt-4 text-white/60 leading-relaxed">
-                  Today I run a 160-person organization with multiple P&amp;Ls,
-                  commercial real estate operations, and Maryland&apos;s largest
-                  private Christian school. Savage Executive is where I share
-                  what that work is teaching me with other leaders who carry
-                  real weight.
-                </p>
-              </div>
-            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* How I Lead */}
-      <section className="py-28 bg-surface relative texture-overlay">
-        <div className="relative z-10 max-w-3xl mx-auto px-6 lg:px-8">
-          <Reveal>
-            <div className="text-center">
-              <span className="gold-line gold-line-center mb-6" />
-              <h2 className="text-4xl md:text-5xl font-display">
-                How I{" "}
-                <span className="text-gradient-gold italic">Lead</span>
-              </h2>
-              <p className="mt-4 text-white/60">
-                Three convictions that shape the work.
-              </p>
-            </div>
-          </Reveal>
-
-          <div className="mt-16 space-y-12">
-            {[
-              {
-                label: "Serve the vision",
-                text: "Great organizations need someone who casts the vision and someone who makes it work on Monday. I have the privilege of doing the second job for leaders I believe in.",
-              },
-              {
-                label: "Know the numbers",
-                text: "A budget is a plan with a conscience. I bring financial discipline and plain reporting to the people who own the decisions, so a yes is a real yes.",
-              },
-              {
-                label: "Build the bench",
-                text: "Eleven consecutive years under budget is the work of a whole team. My favorite result is watching leaders I serve with carry more than they thought they could.",
-              },
-            ].map((item, i) => (
-              <Reveal key={item.label} delay={i * 150}>
-                <div>
-                  <h3 className="text-2xl font-display text-gradient-gold italic">
-                    {item.label}
-                  </h3>
-                  <p className="mt-4 text-white/70 leading-relaxed">
-                    {item.text}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
-          {/* Stats inline */}
-          <Reveal delay={100}>
-            <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4">
-              {[
-                { value: "250+", label: "WEEKLY VOLUNTEERS" },
-                { value: "11", label: "YEARS UNDER BUDGET" },
-                { value: "$15M+", label: "REAL ESTATE ACQUIRED" },
-                { value: "160+", label: "EMPLOYEES LED" },
-              ].map((stat) => (
-                <div
-                  key={stat.label}
-                  className="text-center bg-surface-light border border-border rounded-sm py-6 px-4 card-hover"
-                >
-                  <p className="text-2xl font-display text-gradient-gold">
-                    {stat.value}
-                  </p>
-                  <p className="text-xs tracking-[0.15em] uppercase text-white/40 mt-2">
-                    {stat.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-
-          <Reveal delay={150}>
-            <div className="mt-12">
-              <h3 className="text-2xl font-display text-gradient-gold italic">
-                Why It Matters
-              </h3>
-              <p className="mt-4 text-white/70 leading-relaxed">
-                Financial clarity isn&apos;t just about numbers. It&apos;s about creating the margin that lets you say
-                yes to the right things&mdash;and building organizations that
-                don&apos;t just sustain, but compound for decades.
-              </p>
-              <p className="mt-4 text-white/70 leading-relaxed">
-                That&apos;s what I want for every leader I serve.
-              </p>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Credential Cards */}
-      <section className="py-28">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-8">
-            {credentials.map((cred, i) => (
-              <Reveal key={cred.title} delay={i * 100}>
-                <div className="bg-surface-light border border-border rounded-sm p-8 card-hover h-full">
-                  <h3 className="text-2xl font-display text-white mb-6">
-                    {cred.title}
-                  </h3>
-                  <ul className="space-y-3">
-                    {cred.items.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-3 text-white/60"
-                      >
-                        <span className="text-gold mt-1 shrink-0">&rarr;</span>
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Differentiators + Proverbs */}
-      <section className="py-28 bg-surface relative texture-overlay">
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-12 lg:gap-20">
-            {/* Differentiators */}
-            <Reveal animation="slide-left">
-              <div>
-                <span className="gold-line mb-6" />
-                <h2 className="text-3xl font-display text-white mb-8">
-                  Why Leaders Choose Me
-                </h2>
-                <div className="space-y-8">
-                  {differentiators.map((d) => (
-                    <div key={d.title} className="border-b border-border pb-6">
-                      <h3 className="text-lg font-semibold text-white">
-                        {d.title}
-                      </h3>
-                      <p className="mt-2 text-white/60">{d.description}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </Reveal>
-
-            {/* Proverbs */}
-            <Reveal delay={200}>
-              <div className="bg-surface-light border border-border rounded-sm p-8 md:p-10 h-fit">
-                <h3 className="text-xs tracking-[0.2em] uppercase text-gold mb-8 font-medium">
-                  Wisdom That Guides
-                </h3>
-                <div className="space-y-8">
-                  {proverbs.map((p) => (
-                    <QuoteBlock
-                      key={p.reference}
-                      quote={p.text}
-                      citation={p.reference}
-                    />
-                  ))}
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-28 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(201,162,39,0.04),transparent_70%)]" />
-        <Reveal>
-          <div className="relative max-w-3xl mx-auto px-6 lg:px-8 text-center">
-            <span className="gold-line gold-line-center mb-8" />
-            <h2 className="text-4xl md:text-5xl font-display text-white">
-              Ready to Get Clarity?
-            </h2>
-            <p className="mt-6 text-lg text-white/60 leading-relaxed">
-              The first step is always the same&mdash;a conversation.
+      <section className="band bg-surface">
+        <div className="wrap grid lg:grid-cols-12 gap-10">
+          <p className="display-md text-bone lg:col-span-5">
+            Fifteen years in sales. Eleven in operations. One calling.
+          </p>
+          <div className="lg:col-span-7 space-y-6 lede">
+            <p>
+              For over 26 years, I&apos;ve been in the trenches of business and
+              ministry leadership. Sales taught me how to generate revenue.
+              Operations has taught me how to manage complexity, and what
+              becomes possible when a good team combines discipline with
+              wisdom.
             </p>
-            <div className="mt-10">
-              <Button href={SITE.calendlyUrl} external>
-                Book a Clarity Call
-              </Button>
-            </div>
+            <p>
+              Today I run a 160-person organization with multiple P&amp;Ls,
+              commercial real estate operations, and Maryland&apos;s largest
+              private Christian school. Savage Executive is where I share what
+              that work is teaching me with other leaders who carry real
+              weight.
+            </p>
           </div>
-        </Reveal>
+        </div>
+      </section>
+
+      <section className="band">
+        <div className="wrap">
+          <h2 className="display-lg text-bone">How I lead</h2>
+          <dl className="mt-14 border-t border-border">
+            {convictions.map((c) => (
+              <div
+                key={c.label}
+                className="grid lg:grid-cols-12 gap-3 lg:gap-10 py-9 border-b border-border"
+              >
+                <dt className="display-md italic text-gold lg:col-span-5">
+                  {c.label}
+                </dt>
+                <dd className="lede lg:col-span-7">{c.text}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-16">
+            <StatBar />
+          </div>
+        </div>
+      </section>
+
+      <section className="band bg-surface">
+        <div className="wrap grid md:grid-cols-2 gap-x-16 gap-y-14">
+          {credentials.map((cred) => (
+            <div key={cred.title}>
+              <h2 className="display-md text-bone">{cred.title}</h2>
+              <ul className="mt-5 space-y-2 text-bone/80">
+                {cred.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="band">
+        <div className="wrap grid lg:grid-cols-3 gap-14">
+          {proverbs.map((p) => (
+            <QuoteBlock key={p.reference} quote={p.text} citation={p.reference} />
+          ))}
+        </div>
+      </section>
+
+      <section className="band bg-surface">
+        <div className="wrap">
+          <h2 className="display-xl text-bone">Bring me your Monday.</h2>
+          <div className="mt-10">
+            <Button href={SITE.calendlyUrl} external>
+              Book a clarity call
+            </Button>
+          </div>
+        </div>
       </section>
     </>
   );

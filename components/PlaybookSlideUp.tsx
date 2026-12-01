@@ -9,7 +9,7 @@ export function PlaybookSlideUp() {
   const [dismissed, setDismissed] = useState(true); // start hidden
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
-  const [status, setStatus] = useState<"idle" | "loading" | "success">("idle");
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
   useEffect(() => {
     // Don't show if already dismissed this session
@@ -42,19 +42,18 @@ export function PlaybookSlideUp() {
     setStatus("loading");
 
     try {
-      await fetch("/api/lead-magnet", {
+      const res = await fetch("/api/lead-magnet", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, name, source: "blog-slide-up" }),
       });
+      if (!res.ok) throw new Error("Failed");
     } catch {
-      // still show success — don't block the user
+      setStatus("error");
+      return;
     }
 
     setStatus("success");
-    setTimeout(() => {
-      handleDismiss();
-    }, 3000);
   }
 
   if (dismissed) return null;
@@ -73,17 +72,23 @@ export function PlaybookSlideUp() {
           {status === "success" ? (
             <div className="text-center py-1">
               <p className="text-gold font-display text-lg">
-                Check your inbox — the Playbook is on its way.
+                You&apos;re in.{" "}
+                <a
+                  href="/the-savage-advantage-playbook.pdf"
+                  className="underline"
+                >
+                  Open the Playbook
+                </a>
               </p>
             </div>
           ) : (
             <div className="flex flex-col sm:flex-row items-center gap-4">
               {/* Copy */}
               <div className="flex-1 min-w-0">
-                <p className="text-white font-display text-base sm:text-lg leading-snug">
+                <p className="text-bone font-display text-base sm:text-lg leading-snug">
                   Get The Savage Advantage Playbook
                 </p>
-                <p className="text-white/40 text-xs mt-0.5 hidden sm:block">
+                <p className="text-ash text-xs mt-0.5 hidden sm:block">
                   Five disciplines for leaders who sustain. Free PDF.
                 </p>
               </div>
@@ -99,7 +104,7 @@ export function PlaybookSlideUp() {
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Name"
                   required
-                  className="w-24 sm:w-28 px-3 py-2.5 bg-primary border border-border rounded-sm text-white text-sm placeholder:text-white/25 focus:outline-none focus:border-gold/50 transition-colors"
+                  className="w-24 sm:w-28 px-3 py-2.5 bg-primary border border-border  text-bone text-sm placeholder:text-white/25 focus:outline-none focus:border-gold/50 transition-colors"
                 />
                 <input
                   type="email"
@@ -107,14 +112,14 @@ export function PlaybookSlideUp() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email"
                   required
-                  className="flex-1 sm:w-44 px-3 py-2.5 bg-primary border border-border rounded-sm text-white text-sm placeholder:text-white/25 focus:outline-none focus:border-gold/50 transition-colors"
+                  className="flex-1 sm:w-44 px-3 py-2.5 bg-primary border border-border  text-bone text-sm placeholder:text-white/25 focus:outline-none focus:border-gold/50 transition-colors"
                 />
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="px-5 py-2.5 bg-gold hover:bg-gold-dark text-primary text-sm font-semibold rounded-sm transition-colors whitespace-nowrap disabled:opacity-50"
+                  className="px-5 py-2.5 bg-gold hover:bg-gold-dark text-primary text-sm font-semibold  transition-colors whitespace-nowrap disabled:opacity-50"
                 >
-                  {status === "loading" ? "..." : "Send"}
+                  {status === "loading" ? "..." : status === "error" ? "Try again" : "Send"}
                 </button>
               </form>
 
@@ -122,7 +127,7 @@ export function PlaybookSlideUp() {
               <button
                 onClick={handleDismiss}
                 aria-label="Dismiss"
-                className="absolute top-3 right-4 sm:relative sm:top-auto sm:right-auto text-white/20 hover:text-white/50 transition-colors p-1"
+                className="absolute top-3 right-4 sm:relative sm:top-auto sm:right-auto text-ash hover:text-ash transition-colors p-1"
               >
                 <svg
                   className="w-4 h-4"

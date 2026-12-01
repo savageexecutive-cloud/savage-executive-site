@@ -2,12 +2,13 @@ import Link from "next/link";
 import { SITE } from "@/lib/constants";
 
 const serviceLinks = [
-  { label: "Executive Partnership", href: "/services" },
+  { label: "The Monday Reset", href: "/services" },
   { label: "Speaking & Keynotes", href: "/speaking" },
 ];
 
 const resourceLinks = [
-  { label: "Blog", href: "/blog" },
+  { label: "The Briefing", href: "/briefing" },
+  { label: "Writing", href: "/blog" },
   { label: "Podcast", href: "/podcast" },
   { label: "Savage Advantage Scorecard", href: "/scorecard" },
   { label: "About Steve", href: "/about" },
@@ -36,28 +37,25 @@ const socialLinks = [
 ];
 
 export function Footer() {
+  const links = [...serviceLinks, ...resourceLinks].filter(
+    (l, n, all) => all.findIndex((x) => x.label === l.label) === n
+  );
   return (
-    <footer className="border-t border-border/50 bg-primary-dark">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8">
-          {/* Brand */}
-          <div className="md:col-span-1">
-            <Link href="/" className="flex items-baseline gap-1.5">
-              <span className="text-lg tracking-[0.15em] font-semibold text-white uppercase font-display">
-                SAVAGE
-              </span>
-              <span className="text-lg italic text-gold font-display">
-                Executive
-              </span>
-            </Link>
-            <p className="mt-4 text-sm text-white/40 leading-relaxed">
-              Clarity. Strategy. Wisdom.
-              <br />
-              For leaders building things that matter.
+    <footer className="border-t border-border bg-primary-dark">
+      <div className="wrap py-20">
+        <div className="grid md:grid-cols-[1.4fr_1fr] gap-14">
+          <div>
+            <p className="display-lg">
+              <span className="text-bone tracking-[0.04em]">SAVAGE</span>{" "}
+              <span className="italic text-gold">Executive</span>
             </p>
-
-            {/* Social */}
-            <div className="mt-6 flex gap-4">
+            <p className="lede mt-5">Wisdom for the weight you carry.</p>
+            <p className="mt-8">
+              <a className="arrow-link" href={`mailto:${SITE.email}`}>
+                {SITE.email}
+              </a>
+            </p>
+            <div className="mt-8 flex gap-5">
               {socialLinks.map((social) => (
                 <a
                   key={social.label}
@@ -65,94 +63,28 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="text-white/30 hover:text-gold transition-colors duration-300"
+                  className="text-ash hover:text-gold-light transition-colors"
                 >
                   {social.icon}
                 </a>
               ))}
             </div>
           </div>
-
-          {/* Services */}
-          <div>
-            <h4 className="text-xs tracking-[0.2em] uppercase text-gold mb-5 font-medium">
-              Services
-            </h4>
-            <nav className="flex flex-col gap-3">
-              {serviceLinks.map((link) => (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  className="text-sm text-white/50 hover:text-white transition-colors duration-300"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </nav>
-          </div>
-
-          {/* Resources */}
-          <div>
-            <h4 className="text-xs tracking-[0.2em] uppercase text-gold mb-5 font-medium">
-              Resources
-            </h4>
-            <nav className="flex flex-col gap-3">
-              {resourceLinks.map((link) =>
-                "external" in link && link.external ? (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm text-white/50 hover:text-white transition-colors duration-300"
-                  >
-                    {link.label}
-                  </a>
-                ) : (
-                  <Link
-                    key={link.label}
-                    href={link.href}
-                    className="text-sm text-white/50 hover:text-white transition-colors duration-300"
-                  >
-                    {link.label}
-                  </Link>
-                )
-              )}
-            </nav>
-          </div>
-
-          {/* CTA */}
-          <div>
-            <h4 className="text-xs tracking-[0.2em] uppercase text-gold mb-5 font-medium">
-              Get Started
-            </h4>
-            <p className="text-sm text-white/50 leading-relaxed mb-4">
-              The first step is a conversation about where you are and where you
-              want to go.
-            </p>
-            <a
-              href={SITE.calendlyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm text-gold hover:text-gold-light transition-colors duration-300 group"
-            >
-              Book a Clarity Call
-              <span className="transition-transform duration-300 group-hover:translate-x-1">
-                &rarr;
-              </span>
-            </a>
-          </div>
+          <nav className="grid sm:grid-cols-2 gap-x-8 gap-y-3 content-start" aria-label="Footer">
+            {links.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                className="text-bone/80 hover:text-gold-light transition-colors"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
         </div>
-
-        <div className="mt-14 pt-8 border-t border-border/30 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-white/30">
-            &copy; {new Date().getFullYear()} Savage Executive. All rights
-            reserved.
-          </p>
-          <p className="text-xs text-white/20">
-            Steve Smith &middot; Fractional COO/CFO
-          </p>
-        </div>
+        <p className="mt-20 text-base text-ash">
+          &copy; {new Date().getFullYear()} Savage Executive
+        </p>
       </div>
     </footer>
   );

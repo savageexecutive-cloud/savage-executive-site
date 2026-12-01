@@ -29,9 +29,9 @@ export function WaitlistForm() {
 
   if (status === "success") {
     return (
-      <div className="bg-gold/10 border border-gold/30 rounded-sm p-8 text-center">
+      <div className="bg-gold/10 border border-gold/30  p-8 text-center">
         <p className="text-gold font-display text-2xl">You&apos;re on the list.</p>
-        <p className="mt-2 text-white/60">
+        <p className="mt-2 text-bone/80">
           We&apos;ll reach out when CEO of Your Cashflow is ready to launch.
         </p>
       </div>
@@ -47,7 +47,7 @@ export function WaitlistForm() {
           onChange={(e) => setChurchName(e.target.value)}
           placeholder="Church or Organization Name"
           required
-          className="w-full px-4 py-3 bg-surface-light border border-border rounded-sm text-white placeholder:text-white/30 focus:outline-none focus:border-gold transition-colors"
+          className="w-full px-4 py-3 bg-surface-light border border-border  text-bone placeholder:text-ash focus:outline-none focus:border-gold transition-colors"
         />
       </div>
       <div>
@@ -57,13 +57,13 @@ export function WaitlistForm() {
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Email Address"
           required
-          className="w-full px-4 py-3 bg-surface-light border border-border rounded-sm text-white placeholder:text-white/30 focus:outline-none focus:border-gold transition-colors"
+          className="w-full px-4 py-3 bg-surface-light border border-border  text-bone placeholder:text-ash focus:outline-none focus:border-gold transition-colors"
         />
       </div>
       <button
         type="submit"
         disabled={status === "loading"}
-        className="w-full px-8 py-3.5 bg-gold text-primary-dark text-sm tracking-wider uppercase font-medium hover:bg-gold-light transition-colors disabled:opacity-50"
+        className="w-full px-8 py-3.5 bg-gold text-primary-dark text-sm font-medium hover:bg-gold-light transition-colors disabled:opacity-50"
       >
         {status === "loading" ? "Joining..." : "Join the Waitlist"}
       </button>

@@ -51,7 +51,7 @@ export function ShareButtons({ slug, title }: ShareButtonsProps) {
 
   return (
     <div className="flex items-center gap-3">
-      <span className="text-xs tracking-[0.15em] uppercase text-white/30">
+      <span className="text-base  text-ash">
         Share
       </span>
       {platforms.map((p) => (
@@ -61,7 +61,7 @@ export function ShareButtons({ slug, title }: ShareButtonsProps) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Share on ${p.label}`}
-          className="w-9 h-9 rounded-full border border-border flex items-center justify-center text-white/40 hover:text-gold hover:border-gold/50 transition-all duration-300"
+          className="w-9 h-9 rounded-full border border-border flex items-center justify-center text-ash hover:text-gold hover:border-gold/50 transition-all duration-300"
         >
           {p.icon}
         </a>
@@ -69,7 +69,7 @@ export function ShareButtons({ slug, title }: ShareButtonsProps) {
       <button
         onClick={copyLink}
         aria-label="Copy link"
-        className="w-9 h-9 rounded-full border border-border flex items-center justify-center text-white/40 hover:text-gold hover:border-gold/50 transition-all duration-300 relative"
+        className="w-9 h-9 rounded-full border border-border flex items-center justify-center text-ash hover:text-gold hover:border-gold/50 transition-all duration-300 relative"
       >
         {copied ? (
           <svg className="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">

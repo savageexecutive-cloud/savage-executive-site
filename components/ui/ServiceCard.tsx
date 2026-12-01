@@ -22,14 +22,14 @@ export function ServiceCard({
   href,
 }: ServiceCardProps) {
   return (
-    <div className="bg-surface-light border border-border rounded-sm p-8 md:p-10 flex flex-col h-full card-hover group">
-      <span className="inline-block text-xs tracking-[0.2em] uppercase text-gold/80 border border-gold/30 rounded-full px-4 py-1.5 self-start mb-6 transition-colors group-hover:border-gold/50 group-hover:text-gold">
+    <div className="bg-surface-light border border-border  p-8 md:p-10 flex flex-col h-full card-hover group">
+      <span className="inline-block text-lg text-gold/80 border border-gold/30 rounded-full px-4 py-1.5 self-start mb-6 transition-colors group-hover:border-gold/50 group-hover:text-gold">
         {tag}
       </span>
 
-      <h3 className="text-3xl font-display text-white mb-4">{title}</h3>
+      <h3 className="text-3xl font-display text-bone mb-4">{title}</h3>
 
-      <p className="text-white/60 leading-relaxed mb-8">{description}</p>
+      <p className="text-bone/80 leading-relaxed mb-8">{description}</p>
 
       <div className="space-y-4 mb-8 flex-1">
         {features.map((feature) => (
@@ -45,16 +45,16 @@ export function ServiceCard({
                 clipRule="evenodd"
               />
             </svg>
-            <span className="text-white/70">{feature}</span>
+            <span className="text-bone/80">{feature}</span>
           </div>
         ))}
       </div>
 
       <div className="border-t border-border pt-8">
-        <p className="text-4xl font-display text-gradient-gold mb-1">
+        <p className="text-4xl font-display text-gold mb-1">
           {price}
         </p>
-        <p className="text-sm text-white/40 mb-6">{priceNote}</p>
+        <p className="text-sm text-ash mb-6">{priceNote}</p>
         <Button href={href} variant="outline" className="w-full">
           {cta}
         </Button>

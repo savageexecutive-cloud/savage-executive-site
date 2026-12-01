@@ -38,28 +38,37 @@ export function LeadMagnetForm({
   if (status === "success") {
     return (
       <div
-        className={`text-center ${variant === "hero" ? "py-4" : "py-6"}`}
+        className={`text-left ${variant === "hero" ? "py-4" : "py-6"}`}
       >
-        <p className="text-gold font-display text-2xl">Check your inbox.</p>
-        <p className="mt-2 text-white/60 text-sm">
-          The Savage Advantage Playbook is on its way.
+        <p className="text-gold font-display text-2xl">You&apos;re in.</p>
+        <p className="mt-2 text-bone/80 text-base">
+          Your free Playbook is ready now:{" "}
+          <a
+            href="/the-savage-advantage-playbook.pdf"
+            className="text-gold underline"
+          >
+            open The Savage Advantage
+          </a>
+          . The Briefing arrives Mondays.
         </p>
       </div>
     );
   }
 
   const inputBase =
-    "px-4 py-3 bg-surface-light border border-border rounded-sm text-white placeholder:text-white/30 focus:outline-none focus:border-gold transition-colors text-sm";
+    "w-full px-0 py-3 bg-transparent border-0 border-b border-border-light text-bone placeholder:text-ash focus:outline-none focus:border-gold transition-colors";
 
   if (variant === "hero") {
     return (
-      <form onSubmit={handleSubmit} className="max-w-md mx-auto">
-        <div className="flex flex-col sm:flex-row gap-3">
+      <form onSubmit={handleSubmit} className="max-w-xl">
+        <div className="flex flex-col sm:flex-row gap-x-8 gap-y-3">
           <input
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="First Name"
+            placeholder="First name"
+            aria-label="First name"
+            autoComplete="given-name"
             required
             className={`${inputBase} flex-1`}
           />
@@ -67,7 +76,9 @@ export function LeadMagnetForm({
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="Email Address"
+            placeholder="Email address"
+            aria-label="Email address"
+            autoComplete="email"
             required
             className={`${inputBase} flex-1`}
           />
@@ -75,19 +86,19 @@ export function LeadMagnetForm({
         <button
           type="submit"
           disabled={status === "loading"}
-          className="mt-3 w-full px-8 py-3.5 bg-gold text-primary-dark text-sm tracking-wider uppercase font-medium hover:bg-gold-light transition-colors disabled:opacity-50 btn-glow"
+          className="mt-3 w-full px-8 py-3.5 bg-gold text-primary-dark text-base font-medium hover:bg-gold-light transition-colors disabled:opacity-50 "
         >
           {status === "loading"
             ? "Sending..."
-            : "Get the Free Playbook"}
+            : source === "briefing" ? "Send me The Briefing" : "Get the free Playbook"}
         </button>
         {status === "error" && (
-          <p className="text-red-400 text-xs text-center mt-2">
+          <p className="text-red-400 text-base text-left mt-2">
             Something went wrong. Please try again.
           </p>
         )}
-        <p className="mt-3 text-xs text-white/30 text-center">
-          Plus weekly insights from The Briefing. Unsubscribe anytime.
+        <p className="mt-3 text-base text-ash text-left">
+          {source === "briefing" ? "Includes The Savage Advantage Playbook. Unsubscribe anytime." : "Plus The Briefing every Monday. Unsubscribe anytime."}
         </p>
       </form>
     );
@@ -95,12 +106,14 @@ export function LeadMagnetForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      <div className="flex flex-col sm:flex-row gap-3">
+      <div className="flex flex-col sm:flex-row gap-x-8 gap-y-3">
         <input
           type="text"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="First Name"
+          placeholder="First name"
+            aria-label="First name"
+            autoComplete="given-name"
           required
           className={`${inputBase} flex-1`}
         />
@@ -108,7 +121,9 @@ export function LeadMagnetForm({
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="Email Address"
+          placeholder="Email address"
+            aria-label="Email address"
+            autoComplete="email"
           required
           className={`${inputBase} flex-1`}
         />
@@ -116,17 +131,17 @@ export function LeadMagnetForm({
       <button
         type="submit"
         disabled={status === "loading"}
-        className="w-full px-6 py-3 bg-gold text-primary-dark text-sm tracking-wider uppercase font-medium hover:bg-gold-light transition-colors disabled:opacity-50 btn-glow"
+        className="w-full px-6 py-3 bg-gold text-primary-dark text-base font-medium hover:bg-gold-light transition-colors disabled:opacity-50 "
       >
-        {status === "loading" ? "Sending..." : "Get the Free Playbook"}
+        {status === "loading" ? "Sending..." : source === "briefing" ? "Send me The Briefing" : "Get the free Playbook"}
       </button>
       {status === "error" && (
-        <p className="text-red-400 text-xs text-center mt-2">
+        <p className="text-red-400 text-base text-left mt-2">
           Something went wrong. Please try again.
         </p>
       )}
-      <p className="mt-2 text-xs text-white/30 text-center">
-        Plus weekly insights from The Briefing. Unsubscribe anytime.
+      <p className="mt-2 text-base text-ash text-left">
+        {source === "briefing" ? "Includes The Savage Advantage Playbook. Unsubscribe anytime." : "Plus The Briefing every Monday. Unsubscribe anytime."}
       </p>
     </form>
   );

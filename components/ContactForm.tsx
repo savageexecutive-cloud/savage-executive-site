@@ -36,9 +36,9 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="bg-gold/10 border border-gold/30 rounded-sm p-8 text-center">
+      <div className="bg-gold/10 border border-gold/30  p-8 text-center">
         <p className="text-gold font-display text-2xl">Message sent.</p>
-        <p className="mt-2 text-white/60">
+        <p className="mt-2 text-bone/80">
           I&apos;ll review your inquiry and get back to you shortly.
         </p>
       </div>
@@ -46,7 +46,7 @@ export function ContactForm() {
   }
 
   const inputClasses =
-    "w-full px-4 py-3 bg-surface-light border border-border rounded-sm text-white placeholder:text-white/30 focus:outline-none focus:border-gold transition-colors";
+    "w-full px-4 py-3 bg-surface-light border border-border  text-bone placeholder:text-ash focus:outline-none focus:border-gold transition-colors";
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
@@ -85,7 +85,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "loading"}
-        className="w-full px-8 py-3.5 bg-gold text-primary-dark text-sm tracking-wider uppercase font-medium hover:bg-gold-light transition-colors disabled:opacity-50"
+        className="w-full px-8 py-3.5 bg-gold text-primary-dark text-sm font-medium hover:bg-gold-light transition-colors disabled:opacity-50"
       >
         {status === "loading" ? "Sending..." : "Send Inquiry"}
       </button>

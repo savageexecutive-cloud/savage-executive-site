@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Reveal } from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: "The Savage Executive Podcast",
   description:
-    "Leadership and money mastery for faith-driven CEOs and ministry leaders. Hosted by Steve Smith.",
+    "Field notes for faith-driven leaders in churches, schools, and businesses. Hosted by Steve Smith.",
 };
 
 const platforms = [
@@ -41,80 +39,54 @@ const platforms = [
 export default function PodcastPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="pt-32 pb-12">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <Reveal>
-            <SectionHeading subtitle="Leadership and money mastery for faith-driven CEOs and ministry leaders.">
-              The Savage Executive Podcast
-            </SectionHeading>
-          </Reveal>
+      <section className="pt-44 pb-20">
+        <div className="wrap settle">
+          <h1 className="display-xl text-bone max-w-5xl">
+            Every episode comes out of a <em className="text-gold">real week.</em>
+          </h1>
+          <p className="lede mt-9 max-w-xl">
+            The Savage Executive Podcast. Lessons from running a church and a
+            school, written down the day they happened. Season 3 begins January
+            2027.
+          </p>
+          <ul className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
+            {platforms.map((platform) => (
+              <li key={platform.name}>
+                <a
+                  href={platform.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 text-bone hover:text-gold-light transition-colors"
+                >
+                  <span className="text-gold">{platform.icon}</span>
+                  {platform.name}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* Spotify Player + Links */}
-      <section className="pb-28">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid md:grid-cols-5 gap-8">
-            {/* Spotify Embed */}
-            <Reveal className="md:col-span-3">
-              <div>
-                <h3 className="text-lg font-semibold text-white mb-4">
-                  Latest Episodes
-                </h3>
-                <div className="rounded-xl overflow-hidden">
-                  <iframe
-                    src="https://open.spotify.com/embed/show/2t9V7W1MohExbvUB0KhTzp?utm_source=generator&theme=0"
-                    width="100%"
-                    height="352"
-                    frameBorder="0"
-                    allowFullScreen
-                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                    loading="lazy"
-                    title="Savage Executive Podcast on Spotify"
-                    style={{ borderRadius: "12px" }}
-                  />
-                </div>
-              </div>
-            </Reveal>
+      <section className="bg-gold text-primary">
+        <div className="wrap py-20 grid lg:grid-cols-12 gap-8 items-end">
+          <p className="text-xl lg:col-span-4">Season 3 premiere</p>
+          <h2 className="display-lg lg:col-span-8">
+            The Monday Hour That Decides Your Week
+          </h2>
+        </div>
+      </section>
 
-            {/* Listen On */}
-            <Reveal delay={200} className="md:col-span-2">
-              <div>
-                <h3 className="text-lg font-semibold text-white mb-4">
-                  Listen On
-                </h3>
-                <div className="space-y-4">
-                  {platforms.map((platform) => (
-                    <a
-                      key={platform.name}
-                      href={platform.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-4 bg-surface-light border border-border rounded-sm p-4 hover:border-gold/50 transition-all duration-300 hover:shadow-[0_4px_20px_rgba(201,162,39,0.05)] group"
-                    >
-                      <span className="text-gold">{platform.icon}</span>
-                      <span className="text-white">{platform.name}</span>
-                      <span className="text-white/30 ml-auto transition-transform duration-300 group-hover:translate-x-1">
-                        &rarr;
-                      </span>
-                    </a>
-                  ))}
-                </div>
-
-                <div className="mt-8 bg-surface-light border border-border rounded-sm p-6">
-                  <h4 className="text-xs tracking-[0.2em] uppercase text-gold mb-3 font-medium">
-                    About the Show
-                  </h4>
-                  <p className="text-white/60 text-sm leading-relaxed">
-                    Weekly conversations about leadership, stewardship, and
-                    building organizations that last. Real frameworks from a
-                    practitioner who runs a 160-person operation daily.
-                  </p>
-                </div>
-              </div>
-            </Reveal>
-          </div>
+      <section className="band">
+        <div className="wrap">
+          <h2 className="display-lg text-bone">Listen now</h2>
+          <iframe
+            className="mt-12 w-full border-0 bg-surface"
+            src="https://open.spotify.com/embed/show/2t9V7W1MohExbvUB0KhTzp?utm_source=generator&theme=0"
+            height="352"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+            title="Savage Executive Podcast on Spotify"
+          />
         </div>
       </section>
     </>

@@ -154,7 +154,7 @@ export async function GET(req: NextRequest) {
                 Steve Smith
               </span>
               <span style={{ fontSize: "13px", color: "rgba(255,255,255,0.4)" }}>
-                Fractional COO/CFO
+                Wisdom for the weight you carry
               </span>
             </div>
           </div>

@@ -1,26 +1,35 @@
 export const SITE = {
   name: "Savage Executive",
-  tagline: "Lead with Clarity. Build with Strategy. Multiply What Matters.",
+  tagline: "Wisdom for the weight you carry.",
   description:
-    "I help faith-driven CEOs and ministry leaders build organizations that thrive — financially sound, operationally excellent, and grounded in timeless wisdom.",
+    "Field notes from a real week of leading. A weekly podcast and a three-minute Monday email for faith-driven leaders in churches, schools, and businesses.",
+  email: "steve@savageexecutive.com",
   url: "https://savageexecutive.com",
   calendlyUrl: "https://calendly.com/savageexecutive/30min",
   ga4Id: "G-JRQNY4BFV0",
 } as const;
 
 export const NAV_LINKS = [
-  { label: "Services", href: "/services" },
-  { label: "Scorecard", href: "/scorecard" },
+  { label: "Monday Reset", href: "/services" },
+  { label: "The Briefing", href: "/briefing" },
   { label: "Podcast", href: "/podcast" },
-  { label: "Blog", href: "/blog" },
+  { label: "Writing", href: "/blog" },
   { label: "About", href: "/about" },
 ] as const;
 
+export const RESET = {
+  name: "The Monday Reset",
+  price: "$750",
+  foundingPrice: "$400",
+  foundingSeats: 3,
+  perMonth: 4,
+} as const;
+
 export const STATS = [
-  { value: "160+", label: "employees", sublabel: "CURRENTLY LEADING" },
-  { value: "Multi-Entity", label: "operations", sublabel: "P&L OVERSIGHT" },
-  { value: "$15M+", label: "in real estate", sublabel: "ACQUIRED & MANAGED" },
-  { value: "11 Years", label: "consecutive", sublabel: "UNDER BUDGET" },
+  { value: "160+", label: "Employees", sublabel: "led today" },
+  { value: "Multi-Entity", label: "Church and school", sublabel: "operations" },
+  { value: "$15M+", label: "In real estate", sublabel: "managed" },
+  { value: "11 Years", label: "Consecutive,", sublabel: "under budget" },
 ] as const;
 
 export const SERVICE_AREAS = [

@@ -27,14 +27,14 @@ export async function POST(req: NextRequest) {
 
     if (!kitApiKey) {
       console.error("[Kit] KIT_API_KEY not configured");
-      return NextResponse.json({
-        success: true,
-        downloadUrl: "/the-savage-advantage-playbook.pdf",
-      });
+      return NextResponse.json(
+        { error: "Signup is unavailable right now." },
+        { status: 503 }
+      );
     }
 
     // Determine which tag to apply based on source
-    const tagId = TAG_IDS[source] || TAG_IDS["playbook-homepage"];
+    const tagId: number | undefined = TAG_IDS[source];
 
     // Subscribe via Kit form endpoint (free plan compatible)
     const kitRes = await fetch(
@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
           api_key: kitApiKey,
           email,
           first_name: name,
-          tags: [tagId],
+          ...(tagId && { tags: [tagId] }),
           ...(score !== undefined && {
             fields: {
               scorecard_score: String(score),
@@ -59,9 +59,9 @@ export async function POST(req: NextRequest) {
     if (!kitRes.ok) {
       const err = await kitRes.text();
       console.error(`[Kit API] Form subscribe failed (${kitRes.status}):`, err);
-    } else {
-      console.log(
-        `[Kit] Subscribed ${email} via form ${KIT_FORM_ID} with tag "${source}" (${tagId})`
+      return NextResponse.json(
+        { error: "Signup failed. Please try again." },
+        { status: 502 }
       );
     }
 

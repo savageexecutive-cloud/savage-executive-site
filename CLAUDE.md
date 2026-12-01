@@ -18,7 +18,9 @@ Next.js 15 marketing site for savageexecutive.com. Rebuilt from Kajabi.
 - `/about` — Bio, convictions, credentials
 - `/speaking` — Speaking topics, venues, differentiators
 - `/podcast` — YouTube embed + platform links
-- `/executive-partnership` — 3-tier pricing, all → Calendly
+- `/services` — The Monday Reset (the one offer)
+- `/briefing` — newsletter landing page
+- `/executive-partnership` — redirects to /services
 - `/ceo-cashflow` — Course landing + waitlist
 - `/ministry` — Consulting inquiry form
 

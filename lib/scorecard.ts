@@ -135,11 +135,11 @@ export const DISCIPLINE_DESCRIPTIONS: Record<Discipline, string> = {
 };
 
 export const DISCIPLINE_COLORS: Record<Discipline, string> = {
-  Clarity: "#3b82f6",
-  Stewardship: "#10b981",
-  Margin: "#f59e0b",
-  Wisdom: "#8b5cf6",
-  Multiplication: "#f43f5e",
+  Clarity: "#c9a227",
+  Stewardship: "#c9a227",
+  Margin: "#c9a227",
+  Wisdom: "#c9a227",
+  Multiplication: "#c9a227",
 };
 
 export type ScorecardResult = {

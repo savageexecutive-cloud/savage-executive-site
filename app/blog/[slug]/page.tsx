@@ -83,45 +83,41 @@ export default async function BlogPostPage({ params }: Props) {
         }}
       />
       {/* Header */}
-      <section className="pt-32 pb-12">
+      <section className="pt-40 pb-12">
         <div className="max-w-3xl mx-auto px-6 lg:px-8">
           <Reveal>
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 text-sm text-white/40 hover:text-gold transition-colors mb-8"
+              className="inline-flex items-center gap-2 text-base text-ash hover:text-gold transition-colors mb-8"
             >
-              <span>&larr;</span>
-              <span>Back to The Briefing</span>
+              <span>All writing</span>
             </Link>
 
             <div className="flex items-center gap-3 mb-6">
-              <span className="text-xs tracking-[0.15em] uppercase text-gold border border-gold/30 rounded-full px-3 py-1">
+              <span className="text-base text-gold">
                 {post.category}
               </span>
-              <span className="text-xs text-white/30">{post.readTime}</span>
-              <span className="text-xs text-white/30">&middot;</span>
-              <time className="text-xs text-white/30">{formattedDate}</time>
+              <span className="text-base text-ash">{post.readTime}</span>
+              <span className="text-base text-ash">&middot;</span>
+              <time className="text-base text-ash">{formattedDate}</time>
             </div>
 
-            <h1 className="text-4xl md:text-5xl font-display text-white leading-tight">
+            <h1 className="display-lg text-bone">
               {post.title}
             </h1>
 
             {post.excerpt && (
-              <p className="mt-4 text-lg text-white/60 leading-relaxed">
+              <p className="mt-4 text-lg text-bone/80 leading-relaxed">
                 {post.excerpt}
               </p>
             )}
 
             <div className="mt-8 flex items-center justify-between flex-wrap gap-4">
               <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center">
-                  <span className="text-gold font-display text-sm">SS</span>
-                </div>
                 <div>
-                  <p className="text-sm text-white font-medium">Steve Smith</p>
-                  <p className="text-xs text-white/40">
-                    Fractional COO/CFO &middot; Host, The Savage Executive Podcast
+                  <p className="text-base text-bone font-medium">Steve Smith</p>
+                  <p className="text-base text-ash">
+                    COO and Executive Pastor &middot; Host, The Savage Executive Podcast
                   </p>
                 </div>
               </div>
@@ -131,10 +127,7 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
       </section>
 
-      {/* Divider */}
-      <div className="max-w-3xl mx-auto px-6 lg:px-8">
-        <div className="h-[1px] bg-gradient-to-r from-transparent via-gold/20 to-transparent" />
-      </div>
+      
 
       {/* Content */}
       <article className="py-12">
@@ -154,22 +147,19 @@ export default async function BlogPostPage({ params }: Props) {
           {/* Bottom share bar */}
           <Reveal>
             <div className="flex items-center justify-between py-8 border-t border-border/50 mb-12">
-              <p className="text-sm text-white/40 italic font-display">
+              <p className="text-base text-ash italic font-display">
                 Found this useful? Share it with a leader who needs it.
               </p>
               <ShareButtons slug={slug} title={post.title} />
             </div>
           </Reveal>
           <Reveal>
-            <div className="bg-surface-light border border-border rounded-sm p-8 md:p-10">
-              <div className="text-center">
-                <p className="text-xs tracking-[0.2em] uppercase text-gold mb-3 font-medium">
-                  Go Deeper
-                </p>
-                <h2 className="text-2xl font-display text-white">
+            <div className="border-t border-border pt-12">
+              <div className="text-left">
+                <h2 className="display-md text-bone">
                   Get The Savage Advantage Playbook
                 </h2>
-                <p className="mt-3 text-white/60 text-sm max-w-lg mx-auto leading-relaxed">
+                <p className="mt-3 text-bone/80 text-base max-w-lg  leading-relaxed">
                   Five disciplines that separate leaders who sustain from leaders
                   who burn out. Free download.
                 </p>
@@ -181,7 +171,7 @@ export default async function BlogPostPage({ params }: Props) {
           </Reveal>
 
           <Reveal delay={100}>
-            <div className="mt-12 text-center">
+            <div className="mt-12 text-left">
               <Button href="/blog" variant="text">
                 &larr; Back to all posts
               </Button>

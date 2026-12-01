@@ -103,12 +103,11 @@ export function ScorecardAssessment() {
     return (
       <section className="pt-32 pb-28">
         <div className="max-w-2xl mx-auto px-6 lg:px-8 text-center">
-          <span className="gold-line gold-line-center mb-6" />
-          <h1 className="text-4xl md:text-5xl font-display text-white">
+          <h1 className="display-lg text-bone">
             The Savage Advantage{" "}
-            <span className="text-gradient-gold italic">Scorecard</span>
+            <span className="italic text-gold">Scorecard</span>
           </h1>
-          <p className="mt-6 text-lg text-white/60 leading-relaxed max-w-xl mx-auto">
+          <p className="mt-6 text-lg text-bone/80 leading-relaxed max-w-xl mx-auto">
             Rate yourself across the 5 disciplines that separate leaders who
             sustain from leaders who burn out.
           </p>
@@ -117,13 +116,13 @@ export function ScorecardAssessment() {
             {DISCIPLINES.map((d) => (
               <div
                 key={d}
-                className="text-center bg-surface-light border border-border rounded-sm py-4 px-2"
+                className="text-center bg-surface-light border border-border  py-4 px-2"
               >
                 <div
                   className="w-3 h-3 rounded-full mx-auto mb-2"
                   style={{ backgroundColor: DISCIPLINE_COLORS[d] }}
                 />
-                <p className="text-xs text-white/60 font-medium">{d}</p>
+                <p className="text-xs text-bone/80 font-medium">{d}</p>
               </div>
             ))}
           </div>
@@ -131,12 +130,12 @@ export function ScorecardAssessment() {
           <div className="mt-10 space-y-4">
             <button
               onClick={() => setPhase("questions")}
-              className="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-primary font-semibold px-8 py-3 rounded-sm transition-all btn-glow"
+              className="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-primary font-medium px-7 py-3.5  transition-all "
             >
               Start Assessment
               <span>&rarr;</span>
             </button>
-            <p className="text-sm text-white/30">
+            <p className="text-sm text-ash">
               15 questions &middot; Takes about 2 minutes
             </p>
           </div>
@@ -156,10 +155,10 @@ export function ScorecardAssessment() {
           {/* Progress bar */}
           <div className="mb-12">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs tracking-[0.15em] uppercase text-white/30">
+              <span className="text-xs  text-ash">
                 {currentDiscipline + 1} of {DISCIPLINES.length}
               </span>
-              <span className="text-xs text-white/30">
+              <span className="text-base text-ash">
                 {totalAnswered}/{SCORECARD_QUESTIONS.length} answered
               </span>
             </div>
@@ -188,12 +187,12 @@ export function ScorecardAssessment() {
                   <button
                     key={d}
                     onClick={() => setCurrentDiscipline(i)}
-                    className={`flex-1 py-2 text-xs font-medium rounded-sm border transition-all ${
+                    className={`flex-1 py-2 text-xs font-medium  border transition-all ${
                       i === currentDiscipline
-                        ? "border-gold/50 text-white bg-surface-light"
+                        ? "border-gold/50 text-bone bg-surface-light"
                         : complete
-                          ? "border-border text-white/50 bg-surface-light/50"
-                          : "border-border text-white/30 hover:text-white/50"
+                          ? "border-border text-ash bg-surface-light/50"
+                          : "border-border text-ash hover:text-ash"
                     }`}
                   >
                     {d}
@@ -213,9 +212,9 @@ export function ScorecardAssessment() {
                 className="w-3 h-3 rounded-full"
                 style={{ backgroundColor: color }}
               />
-              <h2 className="text-3xl font-display text-white">{discipline}</h2>
+              <h2 className="text-3xl font-display text-bone">{discipline}</h2>
             </div>
-            <p className="text-white/50 text-sm">
+            <p className="text-ash text-sm">
               Rate how well each statement describes you right now.
             </p>
           </div>
@@ -225,9 +224,9 @@ export function ScorecardAssessment() {
             {currentQuestions.map((q, idx) => (
               <div
                 key={q.id}
-                className="bg-surface-light border border-border rounded-sm p-6 md:p-8"
+                className="bg-surface-light border border-border  p-6 md:p-8"
               >
-                <p className="text-white/80 leading-relaxed mb-6">
+                <p className="text-bone/80 leading-relaxed mb-6">
                   <span className="text-gold font-display mr-2">
                     {idx + 1}.
                   </span>
@@ -239,16 +238,16 @@ export function ScorecardAssessment() {
                     <button
                       key={s.value}
                       onClick={() => handleAnswer(q.id, s.value)}
-                      className={`flex-1 py-3 px-2 rounded-sm border text-center transition-all ${
+                      className={`flex-1 py-3 px-2  border text-center transition-all ${
                         answers[q.id] === s.value
                           ? "border-gold bg-gold/10 text-gold"
-                          : "border-border text-white/40 hover:border-white/20 hover:text-white/60"
+                          : "border-border text-ash hover:border-white/20 hover:text-bone/80"
                       }`}
                     >
                       <span className="block text-lg font-display">
                         {s.value}
                       </span>
-                      <span className="block text-[10px] tracking-wider uppercase mt-1">
+                      <span className="block text-[10px] mt-1">
                         {s.label}
                       </span>
                     </button>
@@ -265,8 +264,8 @@ export function ScorecardAssessment() {
               disabled={currentDiscipline === 0}
               className={`text-sm font-medium ${
                 currentDiscipline === 0
-                  ? "text-white/20 cursor-not-allowed"
-                  : "text-white/50 hover:text-white transition-colors"
+                  ? "text-ash cursor-not-allowed"
+                  : "text-ash hover:text-bone transition-colors"
               }`}
             >
               &larr; Previous
@@ -275,10 +274,10 @@ export function ScorecardAssessment() {
             <button
               onClick={handleNext}
               disabled={!allCurrentAnswered}
-              className={`inline-flex items-center gap-2 px-8 py-3 rounded-sm font-semibold transition-all ${
+              className={`inline-flex items-center gap-2 px-8 py-3  font-semibold transition-all ${
                 allCurrentAnswered
-                  ? "bg-gold hover:bg-gold-dark text-primary btn-glow"
-                  : "bg-surface-light text-white/30 cursor-not-allowed border border-border"
+                  ? "bg-gold hover:bg-gold-dark text-primary "
+                  : "bg-surface-light text-ash cursor-not-allowed border border-border"
               }`}
             >
               {currentDiscipline === DISCIPLINES.length - 1
@@ -297,11 +296,10 @@ export function ScorecardAssessment() {
     return (
       <section className="pt-32 pb-28">
         <div className="max-w-lg mx-auto px-6 lg:px-8 text-center">
-          <span className="gold-line gold-line-center mb-6" />
-          <h2 className="text-3xl md:text-4xl font-display text-white">
+          <h2 className="text-3xl md:text-4xl font-display text-bone">
             Your Results Are Ready
           </h2>
-          <p className="mt-4 text-white/60 leading-relaxed">
+          <p className="mt-4 text-bone/80 leading-relaxed">
             Enter your email to get your personalized scorecard results — plus
             The Savage Advantage Playbook with strategies to strengthen each
             discipline.
@@ -313,7 +311,7 @@ export function ScorecardAssessment() {
               placeholder="First name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full bg-surface-light border border-border rounded-sm px-4 py-3 text-white placeholder:text-white/30 focus:border-gold/50 focus:outline-none transition-colors"
+              className="w-full bg-surface-light border border-border  px-4 py-3 text-bone placeholder:text-ash focus:border-gold/50 focus:outline-none transition-colors"
             />
             <input
               type="email"
@@ -321,18 +319,18 @@ export function ScorecardAssessment() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="w-full bg-surface-light border border-border rounded-sm px-4 py-3 text-white placeholder:text-white/30 focus:border-gold/50 focus:outline-none transition-colors"
+              className="w-full bg-surface-light border border-border  px-4 py-3 text-bone placeholder:text-ash focus:border-gold/50 focus:outline-none transition-colors"
             />
             <button
               type="submit"
               disabled={submitting || !email}
-              className="w-full bg-gold hover:bg-gold-dark text-primary font-semibold py-3 rounded-sm transition-all btn-glow disabled:opacity-50"
+              className="w-full bg-gold hover:bg-gold-dark text-primary font-semibold py-3  transition-all  disabled:opacity-50"
             >
               {submitting ? "Sending..." : "Get My Results + The Playbook"}
             </button>
           </form>
 
-          <p className="mt-6 text-xs text-white/20">
+          <p className="mt-6 text-xs text-ash">
             We respect your privacy. Unsubscribe anytime.
           </p>
         </div>
@@ -350,10 +348,9 @@ export function ScorecardAssessment() {
       <div className="max-w-2xl mx-auto px-6 lg:px-8">
         {/* Overall Score */}
         <div className="text-center mb-16">
-          <span className="gold-line gold-line-center mb-6" />
-          <h1 className="text-4xl md:text-5xl font-display text-white">
+          <h1 className="display-lg text-bone">
             Your Savage Advantage{" "}
-            <span className="text-gradient-gold italic">Score</span>
+            <span className="italic text-gold">Score</span>
           </h1>
 
           <div className="mt-10 inline-flex flex-col items-center">
@@ -384,10 +381,10 @@ export function ScorecardAssessment() {
                 />
               </svg>
               <div className="text-center">
-                <span className="text-4xl font-display text-white">
+                <span className="text-4xl font-display text-bone">
                   {overallScore}
                 </span>
-                <span className="text-lg text-white/40 font-display">/5</span>
+                <span className="text-lg text-ash font-display">/5</span>
               </div>
             </div>
             <p className="mt-4 text-gold font-display text-xl italic">
@@ -395,21 +392,21 @@ export function ScorecardAssessment() {
             </p>
           </div>
 
-          <p className="mt-6 text-white/60 leading-relaxed max-w-lg mx-auto">
+          <p className="mt-6 text-bone/80 leading-relaxed max-w-lg mx-auto">
             {scoreInsight}
           </p>
         </div>
 
         {/* Discipline Breakdown */}
         <div className="space-y-6 mb-16">
-          <h2 className="text-2xl font-display text-white text-center mb-8">
+          <h2 className="text-2xl font-display text-bone text-center mb-8">
             Your Five Disciplines
           </h2>
 
           {results.map((r) => (
             <div
               key={r.discipline}
-              className="bg-surface-light border border-border rounded-sm p-6"
+              className="bg-surface-light border border-border  p-6"
             >
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-3">
@@ -419,7 +416,7 @@ export function ScorecardAssessment() {
                       backgroundColor: DISCIPLINE_COLORS[r.discipline],
                     }}
                   />
-                  <h3 className="text-lg font-display text-white">
+                  <h3 className="text-lg font-display text-bone">
                     {r.discipline}
                   </h3>
                 </div>
@@ -439,21 +436,21 @@ export function ScorecardAssessment() {
                 />
               </div>
 
-              <p className="text-sm text-white/50">{r.description}</p>
+              <p className="text-sm text-ash">{r.description}</p>
             </div>
           ))}
         </div>
 
         {/* CTA cards */}
         <div className="space-y-6">
-          <div className="bg-surface-light border border-border rounded-sm p-8 text-center">
-            <p className="text-xs tracking-[0.2em] uppercase text-gold mb-3 font-medium">
+          <div className="bg-surface-light border border-border  p-8 text-center">
+            <p className="text-lg text-gold mb-3 font-medium">
               Go Deeper
             </p>
-            <h3 className="text-2xl font-display text-white">
+            <h3 className="text-2xl font-display text-bone">
               Get The Savage Advantage Playbook
             </h3>
-            <p className="mt-3 text-white/60 text-sm max-w-md mx-auto leading-relaxed">
+            <p className="mt-3 text-bone/80 text-sm max-w-md mx-auto leading-relaxed">
               Strategies to strengthen each of the 5 disciplines. Free download.
             </p>
             <div className="mt-6">
@@ -467,14 +464,14 @@ export function ScorecardAssessment() {
             </div>
           </div>
 
-          <div className="bg-surface-light border border-gold/20 rounded-sm p-8 text-center">
-            <p className="text-xs tracking-[0.2em] uppercase text-gold mb-3 font-medium">
+          <div className="bg-surface-light border border-gold/20  p-8 text-center">
+            <p className="text-lg text-gold mb-3 font-medium">
               Want Personalized Help?
             </p>
-            <h3 className="text-2xl font-display text-white">
+            <h3 className="text-2xl font-display text-bone">
               Book a Clarity Call
             </h3>
-            <p className="mt-3 text-white/60 text-sm max-w-md mx-auto leading-relaxed">
+            <p className="mt-3 text-bone/80 text-sm max-w-md mx-auto leading-relaxed">
               Let&apos;s talk about where you are, where you want to be, and how
               to close the gap.
             </p>
@@ -487,7 +484,7 @@ export function ScorecardAssessment() {
 
           {/* Share results */}
           <div className="text-center pt-4">
-            <p className="text-sm text-white/40 mb-3">
+            <p className="text-sm text-ash mb-3">
               Share your results and challenge another leader:
             </p>
             <div className="flex items-center justify-center gap-3">
@@ -495,7 +492,7 @@ export function ScorecardAssessment() {
                 href={`https://x.com/intent/tweet?url=${encodeURIComponent(`${SITE.url}/scorecard`)}&text=${encodeURIComponent(`I just scored ${overallScore}/5 on The Savage Advantage Scorecard. How do you stack up? — @SavageExec`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-white/40 hover:text-gold hover:border-gold/50 transition-all"
+                className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-ash hover:text-gold hover:border-gold/50 transition-all"
               >
                 <svg
                   className="w-4 h-4"
@@ -509,7 +506,7 @@ export function ScorecardAssessment() {
                 href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`${SITE.url}/scorecard`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-white/40 hover:text-gold hover:border-gold/50 transition-all"
+                className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-ash hover:text-gold hover:border-gold/50 transition-all"
               >
                 <svg
                   className="w-4 h-4"
@@ -525,7 +522,7 @@ export function ScorecardAssessment() {
           <div className="text-center pt-4">
             <Link
               href="/blog"
-              className="text-sm text-white/40 hover:text-gold transition-colors"
+              className="text-sm text-ash hover:text-gold transition-colors"
             >
               &larr; Read The Briefing for more leadership insights
             </Link>
