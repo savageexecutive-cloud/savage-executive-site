@@ -55,15 +55,15 @@ const credentials = [
 
 const proverbs = [
   {
-    reference: "Proverbs 27:23, KJV",
+    reference: "Proverbs 27:23",
     text: "Be thou diligent to know the state of thy flocks, and look well to thy herds.",
   },
   {
-    reference: "Proverbs 21:5, KJV",
+    reference: "Proverbs 21:5",
     text: "The thoughts of the diligent tend only to plenteousness; but of every one that is hasty only to want.",
   },
   {
-    reference: "Proverbs 11:14, KJV",
+    reference: "Proverbs 11:14",
     text: "Where no counsel is, the people fall: but in the multitude of counsellors there is safety.",
   },
 ];
