@@ -1,62 +1,112 @@
 @import "tailwindcss";
 
-/* Layout: the week. Seven columns, Monday lit. Type and black space carry the rest. */
+/* Layout: the dial. Black space, large light serif, gold only as a line or a letter. */
 @theme inline {
-  --color-primary: #0a0a0a;
-  --color-primary-light: #171613;
-  --color-primary-dark: #050505;
+  --color-primary: #0a0908;
+  --color-primary-light: #17150f;
+  --color-primary-dark: #080706;
   --color-gold: #c9a227;
   --color-gold-dark: #a88520;
-  --color-gold-light: #e6c85a;
-  --color-surface: #100f0d;
-  --color-surface-light: #171613;
-  --color-border: #2c2922;
-  --color-border-light: #3a362d;
-  --color-muted: #a39c8d;
-  --color-bone: #f3efe6;
-  --color-ash: #a39c8d;
+  --color-gold-light: #e4cb84;
+  --color-surface: #0d0c0a;
+  --color-surface-light: #17150f;
+  --color-border: #26231d;
+  --color-border-light: #6b6252;
+  --color-muted: #a1998a;
+  --color-bone: #efe9dd;
+  --color-ash: #a1998a;
   --font-display: var(--font-display);
   --font-body: var(--font-body);
 }
 
 :root { color-scheme: dark; }
-html { scroll-behavior: smooth; background: #0a0a0a; }
-body { font-variant-numeric: lining-nums; font-size: 1.125rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+html { scroll-behavior: smooth; background: #0a0908; }
+body { font-variant-numeric: lining-nums; font-size: 1.0625rem; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: 0.045; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"); }
 h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
-::selection { background: #c9a227; color: #0a0a0a; }
-:focus-visible { outline: 2px solid #e6c85a; outline-offset: 4px; }
+::selection { background: #e4cb84; color: #0a0908; }
+:focus-visible { outline: 1px solid #e4cb84; outline-offset: 5px; }
 
-.wrap { width: 100%; max-width: 78rem; margin-inline: auto; padding-inline: max(1.5rem, env(safe-area-inset-left, 0px)); }
-.band { padding-block: clamp(5rem, 10vw, 9rem); }
+.wrap { width: 100%; max-width: 82rem; margin-inline: auto; padding-inline: max(1.5rem, env(safe-area-inset-left, 0px)); }
+.band { padding-block: clamp(5.5rem, 11vw, 10.5rem); }
 
-.display-xl { font-family: var(--font-display); font-weight: 500; font-size: clamp(3.25rem, 8.4vw, 7.75rem); line-height: 0.94; letter-spacing: -0.028em; }
-.display-lg { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.6rem, 5.4vw, 4.75rem); line-height: 1; letter-spacing: -0.022em; }
-.display-md { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.75rem, 2.8vw, 2.5rem); line-height: 1.12; letter-spacing: -0.012em; }
-.lede { font-size: clamp(1.1875rem, 1.5vw, 1.375rem); line-height: 1.55; color: #d6d0c3; }
+.display-xl, .display-lg, .display-md { font-family: var(--font-display); font-weight: 300; }
+.display-xl { font-size: clamp(3.4rem, 8vw, 7.4rem); line-height: 0.92; letter-spacing: -0.028em; }
+.display-lg { font-size: clamp(2.7rem, 5.4vw, 5rem); line-height: 0.99; letter-spacing: -0.026em; }
+.display-md { font-size: clamp(1.8rem, 2.9vw, 2.7rem); line-height: 1.12; letter-spacing: -0.018em; }
+.say { font-family: var(--font-display); font-weight: 300; font-size: clamp(2rem, 4.2vw, 3.9rem); line-height: 1.15; letter-spacing: -0.022em; max-width: 22em; text-wrap: balance; }
+.say span { color: #8a8272; }
+.lede { font-size: clamp(1.125rem, 1.4vw, 1.25rem); line-height: 1.6; color: #cdc5b6; font-weight: 300; }
 
-/* Hero portrait: the photo's black ground drops into the page */
-.portrait { position: relative; aspect-ratio: 1; mix-blend-mode: lighten;
-  -webkit-mask-image: linear-gradient(to right, transparent 2%, #000 34%, #000 72%, transparent 98%), linear-gradient(to bottom, #000 55%, transparent 97%);
-  mask-image: linear-gradient(to right, transparent 2%, #000 34%, #000 72%, transparent 98%), linear-gradient(to bottom, #000 55%, transparent 97%);
-  -webkit-mask-composite: source-in; mask-composite: intersect; }
-.portrait img { filter: saturate(0.82) contrast(1.04); }
+/* One line, one action */
+.join { display: flex; align-items: center; border-bottom: 1px solid #6b6252; transition: border-color 0.25s; }
+.join:focus-within { border-color: #e4cb84; }
+.join input { flex: 1; min-width: 0; padding-block: 1rem; font-size: 1.125rem; font-weight: 300; color: #efe9dd; background: none; outline: 0; }
+.join input::placeholder { color: #a1998a; opacity: 1; }
+.join button { padding: 1rem 0 1rem 1.25rem; color: #e4cb84; font-weight: 500; white-space: nowrap; cursor: pointer; transition: color 0.2s; }
+.join button:hover { color: #efe9dd; }
 
-/* The week */
-.week { display: grid; grid-template-columns: 2.6fr repeat(6, 1fr); }
-.week > * { border-left: 1px solid #2c2922; min-height: 16rem; padding: 1.25rem; min-width: 0; }
-.week > :last-child { border-right: 1px solid #2c2922; }
-.week-mon { background: #c9a227; color: #0a0a0a; border-color: #c9a227 !important; }
-.week-day { color: #6f695d; font-family: var(--font-display); font-size: 1.25rem; }
-@media (max-width: 767px) {
-  .week { grid-template-columns: repeat(6, 1fr); }
-  .week > * { min-height: 4rem; padding: 0.75rem 0; text-align: center; }
-  .week-mon { grid-column: 1 / -1; text-align: left !important; padding: 1.5rem !important; min-height: 0 !important; }
-  .week-day { font-size: 1rem; }
+.check { appearance: none; width: 1.35rem; height: 1.35rem; flex: none; border: 1px solid #6b6252; display: grid; place-items: center; cursor: pointer; }
+.check::after { content: ""; width: 0.75rem; height: 0.75rem; background: #e4cb84; transform: scale(0); transition: transform 0.2s; }
+.check:checked { border-color: #e4cb84; }
+.check:checked::after { transform: none; }
+
+/* The dial */
+.dial { display: block; width: 100%; height: auto; overflow: visible; }
+.dial-day { font-family: var(--font-display); font-size: 28px; fill: #a1998a; }
+.dial-mon { font-size: 34px; font-style: italic; fill: #e4cb84; }
+
+/* Hero: the portrait, and the top of the dial rising from below the fold */
+.hero { position: relative; overflow: clip; display: flex; min-height: min(90svh, 56rem); isolation: isolate; }
+.hero-art { position: absolute; inset: 0; z-index: -1; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+.hero-art::before { content: ""; position: absolute; inset: 0; background: radial-gradient(34% 52% at 70% 52%, #1d1811, transparent); }
+.hero-man { position: absolute; height: min(86%, 51rem); width: auto; max-width: none; bottom: 0; left: calc(50% + 4.5rem); }
+.hero-copy { margin-top: auto; padding-top: 8rem; padding-bottom: clamp(2rem, 3vw, 3rem); }
+@media (min-width: 1500px) {
+    .hero-man { left: calc(50% + 8rem); }
+}
+@media (max-width: 1279px) and (min-width: 1024px) {
+  .hero-man { height: min(76%, 44rem); left: calc(50% + 1rem); }
+  }
+@media (max-width: 1023px) {
+  .hero { flex-direction: column; min-height: 0; }
+  .hero-art { position: relative; inset: auto; height: clamp(25rem, 108vw, 42rem); margin-top: 5rem; overflow: clip; }
+    .hero-man { height: 100%; left: 51%; transform: translateX(-50%); }
+  .hero-copy { padding-top: 0; margin-top: -5.5rem; }
+  .hero h1 { font-size: min(15vw, 6.5rem); }
 }
 
-.arrow-link { color: #e6c85a; text-decoration: underline; text-decoration-color: #5c4c18; text-decoration-thickness: 1px; text-underline-offset: 0.35em; transition: text-decoration-color 0.2s; }
-.arrow-link:hover { text-decoration-color: #e6c85a; }
+.hour { padding-top: clamp(0.5rem, 2vh, 1.5rem); padding-bottom: clamp(5.5rem, 11vw, 10.5rem); }
+@media (max-width: 1023px) { .hour { padding-top: 5rem; } }
+
+/* The dial that holds the routine */
+.dial-hold { position: relative; max-width: 46rem; width: 100%; margin-inline: auto; }
+.dial-list { list-style: none; }
+@media (min-width: 768px) {
+  .dial-list { position: absolute; inset: 27% 23%; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+  .dial-list li { font-family: var(--font-display); font-weight: 300; font-size: clamp(1.2rem, 2vw, 1.7rem); line-height: 1.15; letter-spacing: -0.012em; padding-block: 0.5em; }
+  .dial-list li + li::before { content: ""; display: block; width: 2.5rem; height: 1px; margin: 0 auto 1.1em; background: #5c5138; }
+  .dial-list b { display: none; }
+}
+@media (max-width: 767px) {
+  .dial-list { margin-top: 2.5rem; border-top: 1px solid #26231d; }
+  .dial-list li { display: grid; grid-template-columns: 2.25rem 1fr; align-items: baseline; padding-block: 1.25rem; border-bottom: 1px solid #26231d; font-family: var(--font-display); font-weight: 300; font-size: 1.75rem; line-height: 1.1; }
+  .dial-list b { font-weight: 400; font-size: 1.25rem; color: #c9a227; }
+  .dial-hold .dial-day { font-size: 38px; }
+  .dial-hold .dial-mon { font-size: 46px; }
+}
+
+/* The printed page */
+.sheet-stage { perspective: 1800px; display: grid; place-items: center; position: relative; min-height: 30rem; padding-block: 2rem; }
+.sheet-stage::before { content: ""; position: absolute; inset: -8%; background: radial-gradient(50% 45% at 45% 42%, #2c251699, transparent 70%); }
+.sheet { position: relative; width: min(28rem, 82%); transform: rotateX(10deg) rotateY(-17deg) rotateZ(3.5deg); box-shadow: -1px 1px 0 #cfc7b5, -2px 2px 0 #b9b09c, -3px 3px 0 #8d8676, -34px 60px 80px -10px #000, -8px 18px 34px #000b; transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.sheet img { display: block; width: 100%; height: auto; filter: brightness(0.93); }
+.sheet::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, #fff3 0, transparent 34%, #0003 78%, #0006 100%); }
+.sheet-stage:hover .sheet { transform: rotateX(6deg) rotateY(-9deg) rotateZ(2deg); }
+
+.arrow-link { color: #e4cb84; text-decoration: underline; text-decoration-color: #5c4c18; text-decoration-thickness: 1px; text-underline-offset: 0.35em; transition: text-decoration-color 0.2s; }
+.arrow-link:hover { text-decoration-color: #e4cb84; }
 
 .card-hover { transition: border-color 0.2s; }
 .card-hover:hover { border-color: #5c4c18; }
@@ -64,26 +114,26 @@ p { text-wrap: pretty; }
 .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
-/* One motion: the hero settles, then Monday lights. Resting state is fully visible. */
+/* One motion: the hand sweeps to Monday. Resting state is fully visible. */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes settle { from { transform: translateY(14px); } to { transform: none; } }
-  @keyframes light { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
-  .settle { animation: settle 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
-  .week-mon { animation: light 1s 0.15s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  @keyframes sweep { from { transform: rotate(-30deg); } to { transform: none; } }
+  .settle { animation: settle 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .dial-hand { transform-origin: 500px 500px; animation: sweep 1.7s cubic-bezier(0.25, 0.8, 0.2, 1); }
 }
 
 /* ── Blog prose styles (important to override Tailwind preflight) ── */
 .prose-custom {
-  color: #d6d0c3;
+  color: #cdc5b6;
   line-height: 1.8;
   font-size: 1.1875rem;
 }
 
 .prose-custom h2 {
-  color: #f3efe6 !important;
+  color: #efe9dd !important;
   font-family: var(--font-display) !important;
   font-size: 2.125rem !important;
-  font-weight: 500 !important;
+  font-weight: 400 !important;
   margin-top: 2.5rem !important;
   margin-bottom: 1rem !important;
   line-height: 1.3 !important;
@@ -91,10 +141,10 @@ p { text-wrap: pretty; }
 }
 
 .prose-custom h3 {
-  color: #f3efe6 !important;
+  color: #efe9dd !important;
   font-family: var(--font-display) !important;
   font-size: 1.375rem !important;
-  font-weight: 500 !important;
+  font-weight: 400 !important;
   margin-top: 2rem !important;
   margin-bottom: 0.75rem !important;
   line-height: 1.4 !important;
@@ -105,12 +155,12 @@ p { text-wrap: pretty; }
 }
 
 .prose-custom strong {
-  color: #f3efe6 !important;
+  color: #efe9dd !important;
   font-weight: 600 !important;
 }
 
 .prose-custom em {
-  color: #e6c85a;
+  color: #e4cb84;
   font-style: italic;
 }
 
@@ -147,7 +197,7 @@ p { text-wrap: pretty; }
 .prose-custom blockquote {
   padding-left: 0 !important;
   margin: 1.5rem 0 !important;
-  color: #d6d0c3;
+  color: #cdc5b6;
   font-style: italic;
 }
 

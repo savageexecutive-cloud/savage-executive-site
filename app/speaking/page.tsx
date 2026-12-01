@@ -47,7 +47,7 @@ export default function SpeakingPage() {
                 </h1>
                 <p className="mt-6 text-lg text-bone/80 leading-relaxed">
                   I speak to leaders who are building under pressure and want
-                  clarity that lasts. Not motivation&mdash;transformation.
+                  clarity that lasts.
                 </p>
                 <div className="mt-8">
                   <Button href={SITE.calendlyUrl} external>
@@ -58,16 +58,15 @@ export default function SpeakingPage() {
             </Reveal>
 
             <Reveal delay={200}>
-              <div className="portrait w-full max-w-[34rem]">
-                <Image
-                  src="/images/steve-headshot.jpeg"
-                  alt="Steve Smith speaking"
-                  fill
-                  sizes="(min-width: 1024px) 544px, 90vw"
-                  className="object-cover"
-                  priority
-                />
-              </div>
+              <Image
+                src="/images/steve-portrait.webp"
+                alt="Steve Smith"
+                width={1189}
+                height={1514}
+                sizes="(min-width: 1024px) 544px, 90vw"
+                className="w-full max-w-[34rem] h-auto"
+                priority
+              />
             </Reveal>
           </div>
         </div>
@@ -125,7 +124,7 @@ export default function SpeakingPage() {
                   Ideal settings
                 </h2>
                 <p className="text-bone/80 mb-8">
-                  I speak to leaders who don&apos;t need hype, but wisdom they
+                  I speak to leaders who don&rsquo;t need hype, but wisdom they
                   can apply immediately.
                 </p>
                 <div className="space-y-6">
@@ -177,7 +176,7 @@ export default function SpeakingPage() {
               Bring clarity to your next event
             </h2>
             <p className="mt-6 text-lg text-bone/80 leading-relaxed">
-              Let&apos;s talk about your audience, your goals, and how I can
+              Let&rsquo;s talk about your audience, your goals, and how I can
               deliver a session that changes how your leaders think and operate.
             </p>
             <div className="mt-10">

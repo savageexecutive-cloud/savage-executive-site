@@ -12,7 +12,7 @@ export function PlaybookSlideUp() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
   useEffect(() => {
-    // Don't show if already dismissed this session
+    // Don’t show if already dismissed this session
     if (sessionStorage.getItem(DISMISSED_KEY)) return;
     setDismissed(false);
 
@@ -72,7 +72,7 @@ export function PlaybookSlideUp() {
           {status === "success" ? (
             <div className="text-center py-1">
               <p className="text-gold font-display text-lg">
-                You&apos;re in.{" "}
+                You&rsquo;re in.{" "}
                 <a
                   href="/the-savage-advantage-playbook.pdf"
                   className="underline"
@@ -117,7 +117,7 @@ export function PlaybookSlideUp() {
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="px-5 py-2.5 bg-gold hover:bg-gold-dark text-primary text-sm font-semibold  transition-colors whitespace-nowrap disabled:opacity-50"
+                  className="px-5 py-2.5 border border-gold/70 text-gold-light hover:bg-bone hover:border-bone hover:text-sm  transition-colors whitespace-nowrap disabled:opacity-50"
                 >
                   {status === "loading" ? "..." : status === "error" ? "Try again" : "Send"}
                 </button>

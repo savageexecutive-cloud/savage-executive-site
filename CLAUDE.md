@@ -10,6 +10,8 @@ Next.js 15 marketing site for savageexecutive.com. Rebuilt from Kajabi.
 ## Brand
 - Dark theme: `#0a0a0a` bg, `#c9a227` gold accents
 - Fonts: Cormorant Garamond (display), Source Sans 3 (body)
+- Facts (Steve, 2026-12-01): 12 consecutive years under budget; led $15M+ in property purchases and renovations; also leads a separate $15M primary church campus that predates him ($30M+ in all). Never say he acquired the whole $30M.
+- Home page objective: Briefing signups. One primary action.
 - **Never publish the turnaround story** (retired by Steve). No prior-condition claims about Rosedale: no crisis, no low reserves, no "$1M in 12 months", no bank balances. Credit the team.
 - Voice: Confident, direct, faith-grounded, practitioner not theorist
 

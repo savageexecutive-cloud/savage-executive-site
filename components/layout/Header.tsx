@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import { NAV_LINKS, SITE } from "@/lib/constants";
+import { NAV_LINKS } from "@/lib/constants";
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -25,11 +25,11 @@ export function Header() {
       <nav className="wrap flex items-center justify-between h-20" aria-label="Main">
         <Link href="/" className="flex items-baseline gap-2 font-display text-2xl">
           <span className="text-bone tracking-[0.08em]">SAVAGE</span>
-          <span className="italic text-gold">Executive</span>
+          <span className="italic text-gold-light">Executive</span>
         </Link>
 
-        <div className="hidden lg:flex items-center gap-9">
-          {NAV_LINKS.map((link) => (
+        <div className="hidden lg:flex items-baseline gap-10">
+          {NAV_LINKS.filter((l) => l.href !== "/briefing").map((link) => (
             <Link
               key={link.label}
               href={link.href}
@@ -38,14 +38,12 @@ export function Header() {
               {link.label}
             </Link>
           ))}
-          <a
-            href={SITE.calendlyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-5 py-2.5 text-base bg-gold text-primary font-medium hover:bg-gold-light transition-colors"
+          <Link
+            href="/briefing"
+            className="text-base text-gold-light underline decoration-1 decoration-gold/70 underline-offset-8 hover:text-bone hover:decoration-bone transition-colors"
           >
-            Book a call
-          </a>
+            Get The Briefing
+          </Link>
         </div>
 
         <button
@@ -60,7 +58,7 @@ export function Header() {
 
       <div id="mobile-nav" hidden={!mobileOpen} className="lg:hidden">
         <div className="wrap pb-10 pt-4 flex flex-col gap-5">
-          {NAV_LINKS.map((link) => (
+          {NAV_LINKS.filter((l) => l.href !== "/briefing").map((link) => (
             <Link
               key={link.label}
               href={link.href}
@@ -70,15 +68,13 @@ export function Header() {
               {link.label}
             </Link>
           ))}
-          <a
-            href={SITE.calendlyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/briefing"
             onClick={() => setMobileOpen(false)}
-            className="mt-3 self-start px-6 py-3 bg-gold text-primary font-medium"
+            className="mt-3 self-start display-md text-gold-light"
           >
-            Book a call
-          </a>
+            Get The Briefing
+          </Link>
         </div>
       </div>
     </header>

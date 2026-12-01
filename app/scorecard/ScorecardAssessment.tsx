@@ -105,7 +105,7 @@ export function ScorecardAssessment() {
         <div className="max-w-2xl mx-auto px-6 lg:px-8 text-center">
           <h1 className="display-lg text-bone">
             The Savage Advantage{" "}
-            <span className="italic text-gold">Scorecard</span>
+            <span className="italic text-gold-light">Scorecard</span>
           </h1>
           <p className="mt-6 text-lg text-bone/80 leading-relaxed max-w-xl mx-auto">
             Rate yourself across the 5 disciplines that separate leaders who
@@ -130,7 +130,7 @@ export function ScorecardAssessment() {
           <div className="mt-10 space-y-4">
             <button
               onClick={() => setPhase("questions")}
-              className="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-primary font-medium px-7 py-3.5  transition-all "
+              className="inline-flex items-center gap-2 border border-gold/70 text-gold-light hover:bg-bone hover:border-bone hover:text-primary font-medium px-7 py-3.5  transition-all "
             >
               Start Assessment
               <span>&rarr;</span>
@@ -276,7 +276,7 @@ export function ScorecardAssessment() {
               disabled={!allCurrentAnswered}
               className={`inline-flex items-center gap-2 px-8 py-3  font-semibold transition-all ${
                 allCurrentAnswered
-                  ? "bg-gold hover:bg-gold-dark text-primary "
+                  ? "border border-gold/70 text-gold-light hover:bg-bone hover:border-bone hover:text-primary "
                   : "bg-surface-light text-ash cursor-not-allowed border border-border"
               }`}
             >
@@ -324,7 +324,7 @@ export function ScorecardAssessment() {
             <button
               type="submit"
               disabled={submitting || !email}
-              className="w-full bg-gold hover:bg-gold-dark text-primary font-semibold py-3  transition-all  disabled:opacity-50"
+              className="w-full border border-gold/70 text-gold-light hover:bg-bone hover:border-bone hover:text-primary font-semibold py-3  transition-all  disabled:opacity-50"
             >
               {submitting ? "Sending..." : "Get My Results + The Playbook"}
             </button>
@@ -350,7 +350,7 @@ export function ScorecardAssessment() {
         <div className="text-center mb-16">
           <h1 className="display-lg text-bone">
             Your Savage Advantage{" "}
-            <span className="italic text-gold">Score</span>
+            <span className="italic text-gold-light">Score</span>
           </h1>
 
           <div className="mt-10 inline-flex flex-col items-center">
@@ -472,7 +472,7 @@ export function ScorecardAssessment() {
               Book a Clarity Call
             </h3>
             <p className="mt-3 text-bone/80 text-sm max-w-md mx-auto leading-relaxed">
-              Let&apos;s talk about where you are, where you want to be, and how
+              Let&rsquo;s talk about where you are, where you want to be, and how
               to close the gap.
             </p>
             <div className="mt-6">

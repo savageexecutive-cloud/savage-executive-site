@@ -39,7 +39,7 @@ export function ContactForm() {
       <div className="bg-gold/10 border border-gold/30  p-8 text-center">
         <p className="text-gold font-display text-2xl">Message sent.</p>
         <p className="mt-2 text-bone/80">
-          I&apos;ll review your inquiry and get back to you shortly.
+          I&rsquo;ll review your inquiry and get back to you shortly.
         </p>
       </div>
     );
@@ -77,7 +77,7 @@ export function ContactForm() {
       <textarea
         value={formData.message}
         onChange={(e) => updateField("message", e.target.value)}
-        placeholder="Tell me about your organization and what you're facing..."
+        placeholder="Tell me about your organization and what you’re facing..."
         required
         rows={5}
         className={inputClasses}
@@ -85,7 +85,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "loading"}
-        className="w-full px-8 py-3.5 bg-gold text-primary-dark text-sm font-medium hover:bg-gold-light transition-colors disabled:opacity-50"
+        className="w-full px-8 py-3.5 border border-gold/70 text-gold-light hover:bg-bone hover:border-bone hover:text-primary text-sm font-medium transition-colors disabled:opacity-50"
       >
         {status === "loading" ? "Sending..." : "Send Inquiry"}
       </button>

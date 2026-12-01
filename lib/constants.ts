@@ -2,7 +2,7 @@ export const SITE = {
   name: "Savage Executive",
   tagline: "Wisdom for the weight you carry.",
   description:
-    "Field notes from a real week of leading. A weekly podcast and a three-minute Monday email for faith-driven leaders in churches, schools, and businesses.",
+    "Field notes from a real week of leading. A weekly podcast and a Monday email for faith-driven leaders in churches, schools, and businesses.",
   email: "steve@savageexecutive.com",
   url: "https://savageexecutive.com",
   calendlyUrl: "https://calendly.com/savageexecutive/30min",
@@ -27,9 +27,13 @@ export const RESET = {
 
 export const STATS = [
   { value: "160+", label: "Employees", sublabel: "led today" },
-  { value: "Multi-Entity", label: "Church and school", sublabel: "operations" },
-  { value: "$15M+", label: "In real estate", sublabel: "managed" },
-  { value: "11 Years", label: "Consecutive,", sublabel: "under budget" },
+  { value: "250+", label: "Volunteers", sublabel: "serving each week" },
+  {
+    value: "$30M+",
+    label: "In property led today,",
+    sublabel: "$15M+ of it purchased and renovated under my leadership",
+  },
+  { value: "12 years", label: "Consecutive,", sublabel: "under budget" },
 ] as const;
 
 export const SERVICE_AREAS = [
@@ -76,9 +80,9 @@ export const SPEAKING_TOPICS = [
     number: "01",
     title: "Leadership Clarity & Organizational Health",
     description:
-      "How to lead with clarity when everything feels urgent. Building organizations that don't depend entirely on you.",
+      "How to lead with clarity when everything feels urgent. Building organizations that don’t depend entirely on you.",
     points: [
-      "Identify what's actually urgent vs. what feels urgent",
+      "Identify what’s actually urgent vs. what feels urgent",
       "Build systems that scale without burning out",
       "Create organizational clarity that frees your team",
     ],

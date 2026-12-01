@@ -36,7 +36,7 @@ export function getAllPosts(): BlogPostMeta[] {
 
     return {
       slug,
-      title: data.title || slug,
+      title: (data.title || slug).replace(/(\w)'(\w)/g, "$1’$2"),
       excerpt: data.excerpt || "",
       date: data.date || "",
       category: data.category || "Leadership",
@@ -61,7 +61,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
 
   return {
     slug,
-    title: data.title || slug,
+    title: (data.title || slug).replace(/(\w)'(\w)/g, "$1’$2"),
     excerpt: data.excerpt || "",
     date: data.date || "",
     category: data.category || "Leadership",

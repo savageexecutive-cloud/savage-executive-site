@@ -30,9 +30,9 @@ export function WaitlistForm() {
   if (status === "success") {
     return (
       <div className="bg-gold/10 border border-gold/30  p-8 text-center">
-        <p className="text-gold font-display text-2xl">You&apos;re on the list.</p>
+        <p className="text-gold font-display text-2xl">You&rsquo;re on the list.</p>
         <p className="mt-2 text-bone/80">
-          We&apos;ll reach out when CEO of Your Cashflow is ready to launch.
+          We&rsquo;ll reach out when CEO of Your Cashflow is ready to launch.
         </p>
       </div>
     );
@@ -63,7 +63,7 @@ export function WaitlistForm() {
       <button
         type="submit"
         disabled={status === "loading"}
-        className="w-full px-8 py-3.5 bg-gold text-primary-dark text-sm font-medium hover:bg-gold-light transition-colors disabled:opacity-50"
+        className="w-full px-8 py-3.5 border border-gold/70 text-gold-light hover:bg-bone hover:border-bone hover:text-primary text-sm font-medium transition-colors disabled:opacity-50"
       >
         {status === "loading" ? "Joining..." : "Join the Waitlist"}
       </button>

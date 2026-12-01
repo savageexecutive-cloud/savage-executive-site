@@ -1,31 +1,32 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LeadMagnetForm } from "@/components/LeadMagnetForm";
+import { Sheet } from "@/components/Sheet";
 import { Reveal } from "@/components/ui/Reveal";
 import { getAllPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {
-  title: "The Briefing: field notes for your Monday",
+  title: "The Briefing: a short Monday email for leaders",
   description:
-    "A free three-minute Monday email. One real decision from one real week, and the question it leaves you with.",
+    "A free Monday email for faith-driven leaders: one insight, one practice, one article, and a question worth your time.",
 };
 
 const parts = [
   {
-    label: "The decision",
-    text: "A real call from a real week of running a church and a school. Names and private details stay out.",
+    label: "A short opening",
+    text: "One thought to start the week, in a few sentences.",
   },
   {
-    label: "The principle",
-    text: "The one line worth keeping, and where Scripture says it better.",
+    label: "One thing to try",
+    text: "A single insight and a practice you can use before Friday.",
   },
   {
-    label: "The move",
-    text: "What I'd do this week. Fifteen minutes or less.",
+    label: "This week’s article",
+    text: "On clarity, stewardship, margin, wisdom, or multiplication.",
   },
   {
-    label: "The question",
-    text: "One to sit with, or to bring to your team. Hit reply and I'll read it.",
+    label: "A resource and a question",
+    text: "Something to read, and a question to consider. Hit reply and I’ll read it.",
   },
 ];
 
@@ -34,17 +35,20 @@ export default function BriefingPage() {
 
   return (
     <>
-      <section className="pt-44 pb-20">
-        <div className="wrap text-left">
+      <section className="pt-36 pb-20">
+        <div className="wrap grid lg:grid-cols-2 gap-x-20 gap-y-10 items-center">
+          <div className="relative z-10">
           <h1 className="display-xl text-bone">
             The Briefing
           </h1>
           <p className="mt-6 text-xl text-bone/80 leading-relaxed">
-            Field notes for your Monday. Three minutes, before your week starts asking for things.
+            One insight, one practice, and one good question, before your week starts asking for things.
           </p>
           <div className="mt-10">
-            <LeadMagnetForm variant="hero" source="briefing" />
+            <LeadMagnetForm source="briefing" />
           </div>
+          </div>
+          <Sheet />
         </div>
       </section>
 
@@ -52,13 +56,13 @@ export default function BriefingPage() {
         <div className="relative z-10 wrap">
           <Reveal>
             <h2 className="display-md text-bone">
-              What&apos;s in every issue
+              What&rsquo;s in every issue
             </h2>
           </Reveal>
           <dl className="mt-10 grid md:grid-cols-2 gap-x-12 gap-y-8">
             {parts.map((p) => (
               <div key={p.label} className="border-t border-border pt-5">
-                <dt className="text-xl font-display text-gold">{p.label}</dt>
+                <dt className="display-md text-gold-light">{p.label}</dt>
                 <dd className="mt-2 text-bone/80 leading-relaxed">{p.text}</dd>
               </div>
             ))}

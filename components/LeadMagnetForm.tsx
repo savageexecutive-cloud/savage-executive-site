@@ -2,32 +2,36 @@
 
 import { useState } from "react";
 
-type Variant = "inline" | "hero";
+const PLAYBOOK = {
+  href: "/the-savage-advantage-playbook.pdf",
+  label: "The Savage Advantage Playbook",
+};
+const MONDAY = { href: "/the-monday-hour.pdf", label: "The Monday Hour" };
 
 export function LeadMagnetForm({
-  variant = "inline",
   source = "playbook-homepage",
+  className = "",
 }: {
-  variant?: Variant;
   source?: string;
+  className?: string;
 }) {
   const [email, setEmail] = useState("");
-  const [name, setName] = useState("");
   const [status, setStatus] = useState<
     "idle" | "loading" | "success" | "error"
   >("idle");
 
+  const monday = source.startsWith("briefing") || source.startsWith("monday");
+  const gift = monday ? MONDAY : PLAYBOOK;
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setStatus("loading");
-
     try {
       const res = await fetch("/api/lead-magnet", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, name, source }),
+        body: JSON.stringify({ email, source }),
       });
-
       if (!res.ok) throw new Error("Failed");
       setStatus("success");
     } catch {
@@ -37,111 +41,47 @@ export function LeadMagnetForm({
 
   if (status === "success") {
     return (
-      <div
-        className={`text-left ${variant === "hero" ? "py-4" : "py-6"}`}
-      >
-        <p className="text-gold font-display text-2xl">You&apos;re in.</p>
-        <p className="mt-2 text-bone/80 text-base">
-          Your free Playbook is ready now:{" "}
-          <a
-            href="/the-savage-advantage-playbook.pdf"
-            className="text-gold underline"
-          >
-            open The Savage Advantage
+      <div role="status" className={className}>
+        <p className="display-md text-gold-light">You&rsquo;re in.</p>
+        <p className="mt-3 text-bone/80">
+          <a href={gift.href} className="arrow-link">
+            Open {gift.label}
           </a>
-          . The Briefing arrives Mondays.
+          . The Briefing arrives Monday.
         </p>
       </div>
-    );
-  }
-
-  const inputBase =
-    "w-full px-0 py-3 bg-transparent border-0 border-b border-border-light text-bone placeholder:text-ash focus:outline-none focus:border-gold transition-colors";
-
-  if (variant === "hero") {
-    return (
-      <form onSubmit={handleSubmit} className="max-w-xl">
-        <div className="flex flex-col sm:flex-row gap-x-8 gap-y-3">
-          <input
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="First name"
-            aria-label="First name"
-            autoComplete="given-name"
-            required
-            className={`${inputBase} flex-1`}
-          />
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="Email address"
-            aria-label="Email address"
-            autoComplete="email"
-            required
-            className={`${inputBase} flex-1`}
-          />
-        </div>
-        <button
-          type="submit"
-          disabled={status === "loading"}
-          className="mt-3 w-full px-8 py-3.5 bg-gold text-primary-dark text-base font-medium hover:bg-gold-light transition-colors disabled:opacity-50 "
-        >
-          {status === "loading"
-            ? "Sending..."
-            : source === "briefing" ? "Send me The Briefing" : "Get the free Playbook"}
-        </button>
-        {status === "error" && (
-          <p className="text-red-400 text-base text-left mt-2">
-            Something went wrong. Please try again.
-          </p>
-        )}
-        <p className="mt-3 text-base text-ash text-left">
-          {source === "briefing" ? "Includes The Savage Advantage Playbook. Unsubscribe anytime." : "Plus The Briefing every Monday. Unsubscribe anytime."}
-        </p>
-      </form>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-3">
-      <div className="flex flex-col sm:flex-row gap-x-8 gap-y-3">
-        <input
-          type="text"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder="First name"
-            aria-label="First name"
-            autoComplete="given-name"
-          required
-          className={`${inputBase} flex-1`}
-        />
+    <form onSubmit={handleSubmit} className={`max-w-[31rem] ${className}`}>
+      <div className="join">
         <input
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="Email address"
-            aria-label="Email address"
-            autoComplete="email"
+          placeholder="Your email"
+          aria-label="Your email"
+          autoComplete="email"
           required
-          className={`${inputBase} flex-1`}
         />
+        <button type="submit" disabled={status === "loading"}>
+          {status === "loading"
+            ? "Sending..."
+            : monday
+              ? "Get The Briefing"
+              : "Get the Playbook"}
+        </button>
       </div>
-      <button
-        type="submit"
-        disabled={status === "loading"}
-        className="w-full px-6 py-3 bg-gold text-primary-dark text-base font-medium hover:bg-gold-light transition-colors disabled:opacity-50 "
-      >
-        {status === "loading" ? "Sending..." : source === "briefing" ? "Send me The Briefing" : "Get the free Playbook"}
-      </button>
       {status === "error" && (
-        <p className="text-red-400 text-base text-left mt-2">
-          Something went wrong. Please try again.
+        <p role="alert" className="mt-3 text-red-400">
+          That didn&rsquo;t go through. Please try again.
         </p>
       )}
-      <p className="mt-2 text-base text-ash text-left">
-        {source === "briefing" ? "Includes The Savage Advantage Playbook. Unsubscribe anytime." : "Plus The Briefing every Monday. Unsubscribe anytime."}
+      <p className="mt-4 text-base text-ash">
+        {monday
+          ? "Free. Comes with The Monday Hour, a one-page routine."
+          : "Plus The Briefing every Monday. Unsubscribe anytime."}
       </p>
     </form>
   );

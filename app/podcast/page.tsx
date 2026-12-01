@@ -42,11 +42,10 @@ export default function PodcastPage() {
       <section className="pt-44 pb-20">
         <div className="wrap settle">
           <h1 className="display-xl text-bone max-w-5xl">
-            Every episode comes out of a <em className="text-gold">real week.</em>
+            Every episode comes out of a <em className="text-gold-light">real week.</em>
           </h1>
           <p className="lede mt-9 max-w-xl">
-            The Savage Executive Podcast. Lessons from running a church and a
-            school, written down the day they happened. Season 3 begins January
+            The Savage Executive Podcast. Lessons from the work I do every day. Season 3 begins January
             2027.
           </p>
           <ul className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
@@ -67,13 +66,13 @@ export default function PodcastPage() {
         </div>
       </section>
 
-      <section className="bg-gold text-primary">
-        <div className="wrap py-20 grid lg:grid-cols-12 gap-8 items-end">
-          <p className="text-xl lg:col-span-4">Season 3 premiere</p>
-          <h2 className="display-lg lg:col-span-8">
+      <section>
+        <div className="wrap"><div className="border-t border-b border-gold/50 py-16 grid lg:grid-cols-12 gap-8 items-baseline">
+          <p className="display-md italic text-gold-light lg:col-span-4">Season 3 premiere</p>
+          <h2 className="display-lg text-bone lg:col-span-8">
             The Monday Hour That Decides Your Week
           </h2>
-        </div>
+        </div></div>
       </section>
 
       <section className="band">

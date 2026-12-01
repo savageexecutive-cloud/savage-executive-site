@@ -16,9 +16,9 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const { email, name, source, score } = body;
 
-    if (!email || !name) {
+    if (!email) {
       return NextResponse.json(
-        { error: "Name and email are required." },
+        { error: "Email is required." },
         { status: 400 }
       );
     }
@@ -45,7 +45,7 @@ export async function POST(req: NextRequest) {
         body: JSON.stringify({
           api_key: kitApiKey,
           email,
-          first_name: name,
+          ...(name && { first_name: name }),
           ...(tagId && { tags: [tagId] }),
           ...(score !== undefined && {
             fields: {

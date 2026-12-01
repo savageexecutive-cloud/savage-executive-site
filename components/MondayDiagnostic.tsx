@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { LeadMagnetForm } from "@/components/LeadMagnetForm";
 import { SITE } from "@/lib/constants";
 
 const CHECKS = [
@@ -11,9 +12,9 @@ const CHECKS = [
 ];
 
 function verdict(score: number) {
-  if (score === 4) return "You're leading the week. Protect that.";
+  if (score === 4) return "You’re leading the week. Protect that.";
   if (score >= 2)
-    return "You're close. Add the missing one next Monday, and nothing else.";
+    return "You’re close. Add the missing one next Monday, and nothing else.";
   return "The week is leading you, and the people waiting on you can feel it.";
 }
 
@@ -30,7 +31,7 @@ export function MondayDiagnostic() {
   return (
     <div className="text-left">
       <fieldset>
-        <legend className="text-bone/80 leading-relaxed">
+        <legend className="lede">
           Think back to last Monday. Not the Monday you intended. The one you
           actually had. Before you opened your email:
         </legend>
@@ -38,11 +39,11 @@ export function MondayDiagnostic() {
           {CHECKS.map((label, i) => (
             <label
               key={label}
-              className="flex items-center gap-4 py-5 cursor-pointer text-xl text-bone/80"
+              className="flex items-center gap-4 py-6 cursor-pointer font-display text-[1.65rem] leading-tight font-light text-bone"
             >
               <input
                 type="checkbox"
-                className="h-5 w-5 shrink-0 accent-[#c9a227]"
+                className="check"
                 checked={checked[i]}
                 onChange={() =>
                   setChecked((c) => c.map((v, n) => (n === i ? !v : v)))
@@ -58,29 +59,35 @@ export function MondayDiagnostic() {
         <button
           type="button"
           onClick={() => setScored(true)}
-          className="mt-8 px-8 py-3.5 bg-gold text-primary-dark  font-medium hover:bg-gold-light transition-colors"
+          className="mt-10 px-8 py-4 border border-gold/70 text-gold-light hover:bg-bone hover:border-bone hover:text-primary transition-colors duration-300"
         >
           See my score
         </button>
       ) : (
         <div className="mt-8" aria-live="polite">
-          <p className="display-lg text-gold">
+          <p className="display-lg text-gold-light">
             {score} of 4
           </p>
           <p className="display-md text-bone mt-3">
             {verdict(score)}
           </p>
-          <p className="mt-4 text-bone/80 leading-relaxed">
-            Email me your score and the one thing that keeps hijacking your
-            Monday. I read every one, and I&apos;ll send you the one-page
-            version of my Monday routine.
+          <p className="lede mt-6">
+            Want the routine on one page? I&rsquo;ll send it, with The Briefing
+            on Mondays.
           </p>
-          <a
-            href={`mailto:${SITE.email}?subject=${subject}&body=${body}`}
-            className="mt-6 inline-flex px-8 py-3.5 border border-gold text-gold  font-medium hover:bg-gold hover:text-primary-dark transition-colors"
-          >
-            Email Steve
-          </a>
+          <div className="mt-6">
+            <LeadMagnetForm source="monday-diagnostic" />
+          </div>
+          <p className="mt-8 text-ash">
+            Or{" "}
+            <a
+              className="arrow-link"
+              href={`mailto:${SITE.email}?subject=${subject}&body=${body}`}
+            >
+              email me your score
+            </a>{" "}
+            and what keeps hijacking your Monday. I read every one.
+          </p>
         </div>
       )}
     </div>

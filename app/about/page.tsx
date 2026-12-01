@@ -20,8 +20,8 @@ const credentials = [
       "160 full and part-time employees",
       "250+ weekly volunteers",
       "Multiple P&Ls across education, camps, ministry",
-      "Maryland's largest private Christian school",
-      "Commercial real estate portfolio",
+      "Maryland’s largest private Christian school",
+      "$30M+ in property, including the primary church campus",
     ],
   },
   {
@@ -37,9 +37,9 @@ const credentials = [
   {
     title: "Financial Track Record",
     items: [
-      "11 consecutive years under budget",
+      "12 consecutive years under budget",
       "Reserve strategy and long-range capital planning",
-      "$15M+ in real estate acquisitions",
+      "Led $15M+ in property purchases and renovations",
     ],
   },
   {
@@ -55,23 +55,23 @@ const credentials = [
 
 const proverbs = [
   {
-    reference: "Proverbs 27:23",
-    text: "Know well the condition of your flocks, and give attention to your herds.",
+    reference: "Proverbs 27:23, KJV",
+    text: "Be thou diligent to know the state of thy flocks, and look well to thy herds.",
   },
   {
-    reference: "Proverbs 21:5",
-    text: "The plans of the diligent lead surely to abundance, but everyone who is hasty comes only to poverty.",
+    reference: "Proverbs 21:5, KJV",
+    text: "The thoughts of the diligent tend only to plenteousness; but of every one that is hasty only to want.",
   },
   {
-    reference: "Proverbs 11:14",
-    text: "Where there is no guidance, a people falls, but in an abundance of counselors there is safety.",
+    reference: "Proverbs 11:14, KJV",
+    text: "Where no counsel is, the people fall: but in the multitude of counsellors there is safety.",
   },
 ];
 
 const convictions = [
   {
     label: "Serve the vision",
-    text: "Great organizations need someone who casts the vision and someone who makes it work on Monday. I have the privilege of doing the second job for leaders I believe in.",
+    text: "Great organizations need someone who casts the vision and someone who makes it work on Monday. I have the privilege of doing the second job for leaders whose vision I believe.",
   },
   {
     label: "Know the numbers",
@@ -79,7 +79,7 @@ const convictions = [
   },
   {
     label: "Build the bench",
-    text: "Eleven consecutive years under budget is the work of a whole team. My favorite result is watching leaders I serve with carry more than they thought they could.",
+    text: "Twelve consecutive years under budget is the work of a whole team. My favorite result is watching leaders I serve with carry more than they thought they could.",
   },
 ];
 
@@ -126,16 +126,15 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="lg:col-span-5 flex lg:justify-end">
-            <div className="portrait w-full max-w-[34rem]">
-                <Image
-                  src="/images/steve-headshot.jpeg"
-                  alt="Steve Smith speaking"
-                  fill
-                  sizes="(min-width: 1024px) 544px, 90vw"
-                  className="object-cover"
-                  priority
-                />
-              </div>
+            <Image
+                src="/images/steve-portrait.webp"
+                alt="Steve Smith"
+                width={1189}
+                height={1514}
+                sizes="(min-width: 1024px) 544px, 90vw"
+                className="w-full max-w-[34rem] h-auto"
+                priority
+              />
           </div>
         </div>
       </section>
@@ -143,11 +142,11 @@ export default function AboutPage() {
       <section className="band bg-surface">
         <div className="wrap grid lg:grid-cols-12 gap-10">
           <p className="display-md text-bone lg:col-span-5">
-            Fifteen years in sales. Eleven in operations. One calling.
+            Fifteen years in sales. More than a decade in operations. One calling.
           </p>
           <div className="lg:col-span-7 space-y-6 lede">
             <p>
-              For over 26 years, I&apos;ve been in the trenches of business and
+              For over 26 years, I&rsquo;ve been in the trenches of business and
               ministry leadership. Sales taught me how to generate revenue.
               Operations has taught me how to manage complexity, and what
               becomes possible when a good team combines discipline with
@@ -155,7 +154,7 @@ export default function AboutPage() {
             </p>
             <p>
               Today I run a 160-person organization with multiple P&amp;Ls,
-              commercial real estate operations, and Maryland&apos;s largest
+              commercial real estate operations, and Maryland&rsquo;s largest
               private Christian school. Savage Executive is where I share what
               that work is teaching me with other leaders who carry real
               weight.

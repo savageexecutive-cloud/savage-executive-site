@@ -64,10 +64,10 @@ export default function BlogPage() {
         <div className="wrap grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-6">
             <h2 className="display-lg text-bone">The Briefing</h2>
-            <p className="lede mt-6">Field notes for your Monday. Three minutes, free.</p>
+            <p className="lede mt-6">One insight, one practice, and one good question. Every Monday, free.</p>
           </div>
           <div className="lg:col-span-6">
-            <LeadMagnetForm variant="hero" source="playbook-blog-cta" />
+            <LeadMagnetForm source="briefing-writing" />
           </div>
         </div>
       </section>

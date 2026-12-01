@@ -16,10 +16,10 @@ export function Button({
   className = "",
 }: ButtonProps) {
   const base =
-    "inline-flex items-center justify-center gap-2 transition-colors duration-200 font-medium";
+    "inline-flex items-center justify-center gap-2 transition-colors duration-300";
 
   const variants = {
-    primary: "px-7 py-3.5 bg-gold text-primary hover:bg-gold-light",
+    primary: "px-8 py-4 border border-gold/70 text-gold-light hover:bg-bone hover:border-bone hover:text-primary",
     outline:
       "px-7 py-3.5 border border-border-light text-bone hover:border-gold hover:text-gold-light",
     dark: "px-7 py-3.5 bg-primary text-bone hover:bg-primary-light",

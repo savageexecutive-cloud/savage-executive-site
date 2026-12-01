@@ -47,7 +47,7 @@ export function Footer() {
           <div>
             <p className="display-lg">
               <span className="text-bone tracking-[0.04em]">SAVAGE</span>{" "}
-              <span className="italic text-gold">Executive</span>
+              <span className="italic text-gold-light">Executive</span>
             </p>
             <p className="lede mt-5">Wisdom for the weight you carry.</p>
             <p className="mt-8">
