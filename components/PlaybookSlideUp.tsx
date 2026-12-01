@@ -72,7 +72,7 @@ export function PlaybookSlideUp() {
           {status === "success" ? (
             <div className="text-center py-1">
               <p className="text-gold font-display text-lg">
-                You&rsquo;re in.{" "}
+                Check your inbox to confirm.{" "}
                 <a
                   href="/the-savage-advantage-playbook.pdf"
                   className="underline"

@@ -42,12 +42,16 @@ export function LeadMagnetForm({
   if (status === "success") {
     return (
       <div role="status" className={className}>
-        <p className="display-md text-gold-light">You&rsquo;re in.</p>
-        <p className="mt-3 text-bone/80">
+        <p className="display-md text-gold-light">One click left.</p>
+        <p className="mt-3 max-w-md text-bone/80">
+          Check your inbox and confirm your email. The Briefing starts the next
+          Monday. If you don&rsquo;t see the message, look in Promotions or
+          Spam.
+        </p>
+        <p className="mt-4">
           <a href={gift.href} className="arrow-link">
             Open {gift.label}
           </a>
-          . The Briefing arrives Monday.
         </p>
       </div>
     );

@@ -345,6 +345,9 @@ export function ScorecardAssessment() {
             Your Savage Advantage{" "}
             <span className="italic text-gold-light">Score</span>
           </h1>
+          <p className="mt-5 text-base text-ash">
+            To receive The Briefing too, confirm the email in your inbox.
+          </p>
 
           <div className="mt-10 inline-flex flex-col items-center">
             <div className="relative w-36 h-36 flex items-center justify-center">
