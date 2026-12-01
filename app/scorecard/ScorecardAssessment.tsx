@@ -112,20 +112,13 @@ export function ScorecardAssessment() {
             sustain from leaders who burn out.
           </p>
 
-          <div className="mt-10 grid grid-cols-5 gap-3">
+          <ul className="mt-10 flex flex-wrap justify-center gap-x-8 gap-y-2">
             {DISCIPLINES.map((d) => (
-              <div
-                key={d}
-                className="text-center bg-surface-light border border-border  py-4 px-2"
-              >
-                <div
-                  className="w-3 h-3 rounded-full mx-auto mb-2"
-                  style={{ backgroundColor: DISCIPLINE_COLORS[d] }}
-                />
-                <p className="text-xs text-bone/80 font-medium">{d}</p>
-              </div>
+              <li key={d} className="font-display text-2xl text-bone">
+                {d}
+              </li>
             ))}
-          </div>
+          </ul>
 
           <div className="mt-10 space-y-4">
             <button
