@@ -20,7 +20,7 @@
 }
 
 :root { color-scheme: dark; }
-html { scroll-behavior: smooth; background: #0a0908; }
+html { scroll-behavior: smooth; background: #0a0908; overflow-x: clip; }
 body { font-variant-numeric: lining-nums; font-size: 1.0625rem; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: clip; }
 body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: 0.045; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"); }
 h1, h2, h3 { text-wrap: balance; }
@@ -99,7 +99,7 @@ p { text-wrap: pretty; }
 
 /* The printed page */
 .sheet-stage { perspective: 1800px; display: grid; place-items: center; position: relative; min-height: 30rem; padding-block: 2rem; }
-.sheet-stage::before { content: ""; position: absolute; inset: -8%; background: radial-gradient(50% 45% at 45% 42%, #2c251699, transparent 70%); }
+.sheet-stage::before { content: ""; position: absolute; inset: -8% 0; background: radial-gradient(50% 45% at 45% 42%, #2c251699, transparent 70%); }
 .sheet { position: relative; width: min(28rem, 82%); transform: rotateX(10deg) rotateY(-17deg) rotateZ(3.5deg); box-shadow: -1px 1px 0 #cfc7b5, -2px 2px 0 #b9b09c, -3px 3px 0 #8d8676, -34px 60px 80px -10px #000, -8px 18px 34px #000b; transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .sheet img { display: block; width: 100%; height: auto; filter: brightness(0.93); }
 .sheet::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, #fff3 0, transparent 34%, #0003 78%, #0006 100%); }
