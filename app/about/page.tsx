@@ -46,7 +46,7 @@ const credentials = [
     title: "Content & Teaching",
     items: [
       "Host, The Savage Executive Podcast",
-      "Author, Stories That Shape Business",
+      "Forthcoming book: Stories That Shape Business",
       "Speaker on leadership, finance, and stewardship",
       "Deep study of Proverbs and Ecclesiastes applied to business",
     ],

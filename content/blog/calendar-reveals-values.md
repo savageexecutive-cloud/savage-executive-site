@@ -31,7 +31,7 @@ I run operations for an organization with 160+ employees and a $15M real estate 
 
 It doesn't tell me what I hope to care about. It tells me what has already won.
 
-Eleven consecutive years under budget didn't come from a values statement. It came from recurring blocks where the numbers got looked at before they became emergencies — while there was still time to steer.
+Twelve consecutive years under budget didn't come from a values statement. It came from recurring blocks where the numbers got looked at before they became emergencies — while there was still time to steer.
 
 The pattern I see in leaders who are stuck is remarkably consistent. Their schedules are almost entirely inherited. Someone else's urgency claimed the space first, and the leader has been renting out their own hours ever since.
 

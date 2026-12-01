@@ -21,7 +21,7 @@ The difference shows up in three places:
 
 **People.** Owners hoard talent. Stewards develop it — even when development means someone outgrows the role. I've managed over 160 employees across multiple organizations. The ones who thrived were never the ones I held closest. They were the ones I equipped and released.
 
-**Money.** Owners protect budgets defensively. Stewards deploy resources strategically. There's a reason I've kept organizations under budget for 11 consecutive years — it's not because I white-knuckled every line item. It's because stewardship creates clarity about what money is *for*, not just what it costs.
+**Money.** Owners protect budgets defensively. Stewards deploy resources strategically. There's a reason I've kept organizations under budget for 12 consecutive years — it's not because I white-knuckled every line item. It's because stewardship creates clarity about what money is *for*, not just what it costs.
 
 **Pressure.** This is where the gap gets dangerous. When the heat comes — and it always comes — owners feel personally attacked. Stewards feel personally responsible. One of those responses leads to defensiveness. The other leads to action.
 

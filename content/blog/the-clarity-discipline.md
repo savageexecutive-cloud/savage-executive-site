@@ -17,7 +17,7 @@ When a leader doesn't have a clear picture of their financial position, every de
 
 I've watched organizations make million-dollar decisions based on gut feelings instead of clean data. Not because the leaders were careless — because nobody had built the systems to give them clarity.
 
-That's the gap I fill as a fractional COO/CFO. Not adding complexity. Removing fog.
+That's the gap I work to fill. Not adding complexity. Removing fog.
 
 ## What Clarity Actually Looks Like
 

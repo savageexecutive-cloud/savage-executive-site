@@ -29,7 +29,7 @@ Wasted influence is different. Once people stop believing you'll do what you sai
 
 ## What It Actually Looks Like
 
-I run operations for an organization with 160+ employees and a $15M real estate portfolio. The financial discipline matters — eleven consecutive years under budget didn't happen by accident.
+I run operations for an organization with 160+ employees and more than $30M in property. The financial discipline matters — twelve consecutive years under budget didn't happen by accident.
 
 But I've learned that the budget is only one ledger. There are others running in the background whether I'm watching them or not.
 
