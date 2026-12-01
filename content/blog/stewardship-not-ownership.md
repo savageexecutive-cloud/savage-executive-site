@@ -41,7 +41,7 @@ Here's what most leaders miss about stewardship: it compounds.
 
 When you manage finances as a steward — building reserves, creating margin, investing strategically — the benefits don't just add up. They multiply. Year over year, the organization gets healthier. The decisions get easier. The opportunities get bigger.
 
-I've watched this happen over 11 years in my own organization. The first million in reserves was the hardest. Everything after that built on the foundation.
+I've watched this over 11 years alongside a faithful team. Small, steady decisions about what money is for build on each other.
 
 That's the power of stewardship. It creates momentum that ownership thinking never can.
 

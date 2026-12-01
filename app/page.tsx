@@ -74,28 +74,31 @@ export default function Home() {
               <div>
                 <span className="gold-line mb-8" />
                 <h2 className="text-4xl md:text-5xl font-display text-white leading-tight">
-                  <span className="text-gradient-gold italic">11 years ago,</span>{" "}
-                  I took on a turnaround.
+                  I do this work{" "}
+                  <span className="text-gradient-gold italic">every day.</span>
                 </h2>
 
                 <div className="mt-8 space-y-5 text-white/70 leading-relaxed border-l-2 border-gold/30 pl-6">
                   <p>
-                    An organization with big vision but no financial
-                    margin. The kind of challenge most people walk away from.
+                    I serve as COO and Executive Pastor of Rosedale Ministries:
+                    160 full and part-time employees, more than 250 weekly
+                    volunteers, and Maryland&apos;s largest private Christian
+                    school.
                   </p>
                   <p>
-                    Within 12 months, I built $1 million in reserves. Today:
-                    millions in real estate, millions in reserves, and 11
-                    consecutive years operating under budget.
+                    It&apos;s a privilege to serve alongside leaders with big
+                    vision. My part is making sure the budget, the systems, and
+                    the people are ready to carry it.
                   </p>
                   <p>
-                    Same organization. Completely different trajectory.
+                    Eleven consecutive years under budget is a team
+                    accomplishment, and I&apos;m grateful for that team.
                   </p>
                 </div>
 
                 <p className="mt-8 text-white font-semibold text-lg">
-                  That&apos;s what I do&mdash;turn financial pressure into
-                  clarity, margin, and momentum.
+                  That&apos;s the work I know: turning vision into plans, plans
+                  into budgets, and budgets into momentum.
                 </p>
               </div>
             </Reveal>

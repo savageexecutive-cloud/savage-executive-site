@@ -43,7 +43,7 @@ Here's the approach I teach and implement with every leader I partner with:
 
 **Step 4: Protect it ruthlessly.** Reserves are not a slush fund. Define the criteria for when they can be accessed — and make it hard to touch them for anything less.
 
-When I stepped into my current role, there were barely enough reserves to cover payroll. Within 12 months, we had over $1 million. Not through magic — through discipline and this exact framework.
+None of this takes magic. It takes discipline, a written target, and a team willing to fund the reserve before the wish list.
 
 ## The Freedom on the Other Side
 

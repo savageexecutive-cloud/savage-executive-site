@@ -37,9 +37,8 @@ const credentials = [
   {
     title: "Financial Track Record",
     items: [
-      "Built $1M+ in reserves within 12 months",
       "11 consecutive years under budget",
-      "Multi-million dollar reserve building",
+      "Reserve strategy and long-range capital planning",
       "$15M+ in real estate acquisitions",
     ],
   },
@@ -160,16 +159,16 @@ export default function AboutPage() {
                   For over 26 years, I&apos;ve been in the trenches of business
                   and ministry leadership. Fifteen years in sales taught me how
                   to generate revenue. Eleven years running multi-entity
-                  operations taught me how to manage complexity. And leading a
-                  financial turnaround taught me what&apos;s possible when you
-                  combine discipline with wisdom.
+                  operations have taught me how to manage complexity, and what
+                  becomes possible when a good team combines discipline with
+                  wisdom.
                 </p>
                 <p className="mt-4 text-white/60 leading-relaxed">
                   Today I run a 160-person organization with multiple P&amp;Ls,
                   commercial real estate operations, and Maryland&apos;s largest
-                  private Christian school. I also serve a select group of CEOs
-                  as their fractional COO/CFO&mdash;bringing the same clarity
-                  and systems that transformed my organization to theirs.
+                  private Christian school. Savage Executive is where I share
+                  what that work is teaching me with other leaders who carry
+                  real weight.
                 </p>
               </div>
             </Reveal>
@@ -177,18 +176,18 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Turnaround Story */}
+      {/* How I Lead */}
       <section className="py-28 bg-surface relative texture-overlay">
         <div className="relative z-10 max-w-3xl mx-auto px-6 lg:px-8">
           <Reveal>
             <div className="text-center">
               <span className="gold-line gold-line-center mb-6" />
               <h2 className="text-4xl md:text-5xl font-display">
-                The <span className="text-gradient-gold italic">Turnaround</span>{" "}
-                Story
+                How I{" "}
+                <span className="text-gradient-gold italic">Lead</span>
               </h2>
               <p className="mt-4 text-white/60">
-                The defining moment that shaped everything I do today.
+                Three convictions that shape the work.
               </p>
             </div>
           </Reveal>
@@ -196,16 +195,16 @@ export default function AboutPage() {
           <div className="mt-16 space-y-12">
             {[
               {
-                label: "The Challenge",
-                text: "Eleven years ago, I stepped into an organization with enormous potential but no financial margin. Big vision, real impact\u2014but the financial foundation wasn\u2019t built to sustain it.",
+                label: "Serve the vision",
+                text: "Great organizations need someone who casts the vision and someone who makes it work on Monday. I have the privilege of doing the second job for leaders I believe in.",
               },
               {
-                label: "The Transformation",
-                text: "Within twelve months, we built $1 million in reserves. Not through gimmicks or shortcuts\u2014through financial discipline, operational clarity, and applying timeless wisdom to modern challenges.",
+                label: "Know the numbers",
+                text: "A budget is a plan with a conscience. I bring financial discipline and plain reporting to the people who own the decisions, so a yes is a real yes.",
               },
               {
-                label: "The Result",
-                text: "That was eleven years ago. Today: millions in reserves, millions in real estate acquired, and eleven consecutive years operating under budget. Same organization. Completely different financial trajectory.",
+                label: "Build the bench",
+                text: "Eleven consecutive years under budget is the work of a whole team. My favorite result is watching leaders I serve with carry more than they thought they could.",
               },
             ].map((item, i) => (
               <Reveal key={item.label} delay={i * 150}>
@@ -225,7 +224,7 @@ export default function AboutPage() {
           <Reveal delay={100}>
             <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
-                { value: "$1M+", label: "RESERVES IN YEAR ONE" },
+                { value: "250+", label: "WEEKLY VOLUNTEERS" },
                 { value: "11", label: "YEARS UNDER BUDGET" },
                 { value: "$15M+", label: "REAL ESTATE ACQUIRED" },
                 { value: "160+", label: "EMPLOYEES LED" },
@@ -248,17 +247,15 @@ export default function AboutPage() {
           <Reveal delay={150}>
             <div className="mt-12">
               <h3 className="text-2xl font-display text-gradient-gold italic">
-                The Lesson
+                Why It Matters
               </h3>
               <p className="mt-4 text-white/70 leading-relaxed">
-                That experience taught me something I&apos;ve carried into every
-                engagement since: financial clarity isn&apos;t just about
-                numbers. It&apos;s about creating the margin that lets you say
+                Financial clarity isn&apos;t just about numbers. It&apos;s about creating the margin that lets you say
                 yes to the right things&mdash;and building organizations that
                 don&apos;t just sustain, but compound for decades.
               </p>
               <p className="mt-4 text-white/70 leading-relaxed">
-                Now I help other leaders do the same.
+                That&apos;s what I want for every leader I serve.
               </p>
             </div>
           </Reveal>

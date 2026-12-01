@@ -9,7 +9,6 @@ export const SITE = {
 } as const;
 
 export const NAV_LINKS = [
-  { label: "Story", href: "/#story" },
   { label: "Services", href: "/services" },
   { label: "Scorecard", href: "/scorecard" },
   { label: "Podcast", href: "/podcast" },
