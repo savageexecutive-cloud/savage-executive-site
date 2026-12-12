@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SITE, BOOTCAMP } from "@/lib/constants";
@@ -20,11 +21,17 @@ const handoffs = [
 const meetings = [
   ["Week 1", "With your pastor", "The Role", "Choose your five responsibilities and begin the first Handoff Card. You finish it on a private call, and it moves in week 2."],
   ["Week 3", "", "The Week", "Set your Monday Hour so the new work has a place. Finish card two."],
-  ["Week 5", "", "The Money", "Give each budget an owner, a limit, and a short monthly report. Finish card three."],
+  ["Week 5", "", "The Money", "Set up Budget Centers. Each budget gets one owner, a limit, and a short monthly report, so your pastor doesn’t have to approve every purchase. Finish card three."],
   ["Week 7", "With your pastor", "The Meeting", "Build a weekly staff agenda and check what has moved. Finish card four."],
   ["Week 9", "", "The People", "Make clear who owns what, so you don’t become the next bottleneck. Finish card five."],
   ["Week 11", "", "The Drift", "Find what came back to your pastor and correct it."],
   ["Week 13", "With your pastor", "The Proof", "Test all five together and leave with your finished Handoff Plan."],
+];
+
+const plan = [
+  ["Book a call", "We’ll see whether the Bootcamp fits your church."],
+  ["Choose your five", "You and your pastor pick them together in week 1."],
+  ["Hand them off", "One card at a time, each with your pastor’s agreement."],
 ];
 
 const card = [
@@ -36,11 +43,9 @@ const card = [
 ];
 
 const help = [
-  ["Your workspace", "Seven sessions, your five cards, and simple tools for money, meetings, and people. It points out common phrases that could mean two things."],
-  ["When you’re stuck", "Fourteen common problems, each with one thing to do and one sentence to say."],
+  ["Your workspace", "Your sessions, your five cards, and simple tools for money, meetings, and people. When you’re stuck, find your problem and you’ll have one thing to do and one sentence to say. There’s a workbook if you’d rather use paper."],
   ["A partner church", "Another pastor and leader doing the same work. You talk for 15 minutes in the weeks without a meeting."],
-  ["A workbook", "Everything on paper, including a short part for your pastor in every session."],
-  ["A person", "When those don’t settle it, ask. You’ll have an answer within two business days."],
+  ["Steve", "When those don’t settle it, ask me. You’ll have an answer within two business days."],
 ];
 
 const moved = [
@@ -63,11 +68,21 @@ const faqs = [
   ["What will other churches hear?", "Only what you choose to share. Personnel names and church finances stay out of the group. Use the private calls for anything sensitive."],
   ["What if I’m already full?", "Then we decide what you’ll stop, or hand to someone else, before you take on more."],
   ["Does our board need to approve?", "Your bylaws and policies come first. Anything beyond your pastor’s authority goes to your board or deacons."],
-  ["What if we need more help?", "Tell me on the call. If the group isn’t right for your church, I’ll say so."],
   ["What doesn’t it cover?", "Personnel disputes, legal or HR advice, bookkeeping, and judging whether someone should keep their job."],
 ];
 
 const row = "grid md:grid-cols-[16rem_1fr] gap-1 md:gap-10 border-t border-border py-6";
+
+function BookCall({ children }: { children?: React.ReactNode }) {
+  return (
+    <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4">
+      <Button href={SITE.calendlyUrl} external>
+        Book a free 30-minute call
+      </Button>
+      {children && <p className="text-ash max-w-md">{children}</p>}
+    </div>
+  );
+}
 
 function Rows({ items }: { items: string[][] }) {
   return (
@@ -147,6 +162,10 @@ export default function BootcampPage() {
               Your pastor may want to let go and still not know what to hand
               you, how far you may go, or when to check.
             </p>
+            <p>
+              Until that&rsquo;s settled, the work stays yours, the answer stays
+              his, and the staff learn to wait.
+            </p>
             <p className="text-bone">
               The Bootcamp settles those answers with both of you, one
               responsibility at a time.
@@ -167,7 +186,37 @@ export default function BootcampPage() {
       </section>
 
       <section className="band bg-surface">
+        <div className="wrap grid lg:grid-cols-2 gap-x-20 gap-y-8">
+          <SectionHeading>For your pastor</SectionHeading>
+          <div className="lede space-y-5">
+            <p className="text-bone">Everything runs through you. Hand off the first five.</p>
+            <p>
+              You keep the preaching, the vision, the doctrine, and the
+              shepherding. You set every limit, and you decide what comes back
+              to you.
+            </p>
+            <p>
+              You attend three of the seven meetings, join two private calls,
+              and talk with your leader for 20 minutes each week.
+            </p>
+            <p className="text-bone">Keep the calling. Share the load.</p>
+            <BookCall />
+          </div>
+        </div>
+      </section>
+
+      <section className="band">
         <div className="wrap">
+          <SectionHeading>Three steps to begin</SectionHeading>
+          <ol className="mt-12 mb-28 grid md:grid-cols-3 gap-x-14 gap-y-10">
+            {plan.map(([title, text], i) => (
+              <li key={title} className="border-t border-gold/50 pt-6">
+                <p className="text-gold">{i + 1}</p>
+                <h3 className="mt-2 display-md text-bone">{title}</h3>
+                <p className="mt-2 text-bone/80 leading-relaxed">{text}</p>
+              </li>
+            ))}
+          </ol>
           <SectionHeading>Seven meetings. Five handoffs.</SectionHeading>
           <ol className="mt-14 border-b border-border">
             {meetings.map(([week, who, title, text]) => (
@@ -188,10 +237,11 @@ export default function BootcampPage() {
             Your church also gets two private calls. Plan on about two hours a
             week for you, and one for your pastor.
           </p>
+          <BookCall>You won&rsquo;t be asked to decide on the call.</BookCall>
         </div>
       </section>
 
-      <section className="band">
+      <section className="band bg-surface">
         <div className="wrap grid lg:grid-cols-2 gap-x-24 gap-y-16 items-center">
           <div>
             <SectionHeading>One page for each responsibility</SectionHeading>
@@ -222,7 +272,7 @@ export default function BootcampPage() {
         </div>
       </section>
 
-      <section className="pb-28">
+      <section className="pt-28 pb-28">
         <div className="wrap">
           <SectionHeading subtitle="Most handoffs are tested on an ordinary Tuesday. You’ll have what you need when that happens.">
             Help between the meetings
@@ -240,31 +290,12 @@ export default function BootcampPage() {
 
       <section className="band bg-surface">
         <div className="wrap grid lg:grid-cols-2 gap-x-20 gap-y-8">
-          <SectionHeading>For your pastor</SectionHeading>
-          <div className="lede space-y-5">
-            <p className="text-bone">Everything runs through you. Hand off the first five.</p>
-            <p>
-              You keep the preaching, the vision, the doctrine, and the
-              shepherding. You set every limit, and you decide what comes back
-              to you.
-            </p>
-            <p>
-              You attend three of the seven meetings, join two private calls,
-              and talk with your leader for 20 minutes each week.
-            </p>
-            <p className="text-bone">Keep the calling. Share the load.</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="band">
-        <div className="wrap grid lg:grid-cols-2 gap-x-20 gap-y-8">
           <SectionHeading>From the receiving end</SectionHeading>
           <div className="lede space-y-5">
             <p>
               I&rsquo;m Steve Smith, an executive pastor. I carry
               responsibilities handed to me, and I hand others to the leaders on
-              my team.
+              my team: 160 people on staff and more than 250 volunteers.
             </p>
             <p>
               With a faithful team, I&rsquo;ve led twelve consecutive years
@@ -275,20 +306,29 @@ export default function BootcampPage() {
         </div>
       </section>
 
-      <section className="pb-28">
+      <section className="pt-28 pb-28">
         <div className="wrap">
-          <h2 className="display-xl text-bone">{BOOTCAMP.price}</h2>
+          <h2 className="display-xl text-bone">
+            {BOOTCAMP.price}{" "}
+            <span className="display-md text-ash whitespace-nowrap">per church</span>
+          </h2>
           <p className="lede mt-6 max-w-2xl">
             One price covers you and your pastor for all 90 days, and a year of the
             Executive Pastor Desk.
           </p>
           <Rows items={terms} />
-          <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <Button href={SITE.calendlyUrl} external>
-              Book a free 30-minute call
-            </Button>
-            <p className="text-ash">If it doesn&rsquo;t fit, I&rsquo;ll tell you.</p>
-          </div>
+          <BookCall>
+            We&rsquo;ll talk through your church and the five responsibilities you
+            might move. You won&rsquo;t be asked to decide on the call. If the
+            Bootcamp doesn&rsquo;t fit, I&rsquo;ll tell you.
+          </BookCall>
+          <p className="mt-10 text-bone/80">
+            Not ready to talk?{" "}
+            <Link href="/briefing" className="arrow-link">
+              Read the Briefing
+            </Link>
+            , a short, free email each Monday.
+          </p>
         </div>
       </section>
 
