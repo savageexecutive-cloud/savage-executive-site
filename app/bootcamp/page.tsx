@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -214,7 +215,7 @@ export default function BootcampPage() {
         </div>
       </section>
 
-      <section className="pb-28">
+      <section className="lit">
         <div className="wrap">
           <blockquote className="say text-bone">
             &ldquo;&hellip;every great matter they shall bring unto thee, but
@@ -225,7 +226,7 @@ export default function BootcampPage() {
         </div>
       </section>
 
-      <section className="band bg-surface">
+      <section className="band raised">
         <div className="wrap grid lg:grid-cols-2 gap-x-20 gap-y-8">
           <SectionHeading>For your pastor</SectionHeading>
           <div className="lede space-y-5">
@@ -248,7 +249,7 @@ export default function BootcampPage() {
       <section className="band">
         <div className="wrap">
           <SectionHeading>Three steps to begin</SectionHeading>
-          <ol className="mt-12 mb-28 grid md:grid-cols-3 gap-x-14 gap-y-10">
+          <ol className="mt-12 grid md:grid-cols-3 gap-x-14 gap-y-10">
             {plan.map(([title, text], i) => (
               <li key={title} className="border-t border-gold/50 pt-6">
                 <p className="text-gold">{i + 1}</p>
@@ -257,10 +258,15 @@ export default function BootcampPage() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="pb-28 md:pb-40">
+        <div className="wrap">
           <SectionHeading>Seven meetings. Five handoffs.</SectionHeading>
-          <ol className="mt-14 border-b border-border">
+          <ol className="weeks mt-14">
             {meetings.map(([week, who, title, text]) => (
-              <li key={week} className={row}>
+              <li key={week} className={who ? "both" : undefined}>
                 <p className="text-gold">
                   {week}
                   {who && <span className="block text-ash">{who}</span>}
@@ -281,7 +287,7 @@ export default function BootcampPage() {
         </div>
       </section>
 
-      <section className="band bg-surface">
+      <section className="band raised">
         <div className="wrap grid lg:grid-cols-2 gap-x-24 gap-y-16 items-center">
           <div>
             <SectionHeading>One page for each responsibility</SectionHeading>
@@ -324,14 +330,28 @@ export default function BootcampPage() {
       <section className="pb-28">
         <div className="wrap">
           <SectionHeading>How we know it moved</SectionHeading>
-          <Rows items={moved} />
+          <dl className="proofs mt-14">
+            {moved.map(([t, d]) => (
+              <div key={t}>
+                <dt className="text-gold">{t}</dt>
+                <dd className="text-bone">{d}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      <section className="band bg-surface">
-        <div className="wrap grid lg:grid-cols-2 gap-x-20 gap-y-8">
-          <SectionHeading>From the receiving end</SectionHeading>
+      <section className="raised host">
+        <div className="wrap">
+          <Image
+            src="/images/steve-portrait.webp"
+            alt="Steve Smith"
+            width={1189}
+            height={1514}
+            sizes="(min-width: 1024px) 460px, 80vw"
+          />
           <div className="lede space-y-5">
+            <SectionHeading className="mb-10">From the receiving end</SectionHeading>
             <p>
               I&rsquo;m Steve Smith, an executive pastor. I carry
               responsibilities handed to me, and I hand others to the leaders on
@@ -387,7 +407,7 @@ export default function BootcampPage() {
         </div>
       </section>
 
-      <section className="pb-32">
+      <section className="band raised">
         <div className="wrap">
           <SectionHeading>Questions</SectionHeading>
           <dl className="mt-12 grid md:grid-cols-2 gap-x-20 gap-y-10">

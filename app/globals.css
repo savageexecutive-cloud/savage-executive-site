@@ -236,3 +236,33 @@ p { text-wrap: pretty; }
   .options { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); row-gap: 0; }
   .options > li { display: grid; grid-row: span 6; grid-template-rows: subgrid; }
 }
+
+/* The Bootcamp page: quiet changes of light and shape, so no two neighboring sections read alike. */
+.raised { background: #171410; border-block: 1px solid #2b261d; }
+.lit { padding-block: clamp(5rem, 9vw, 8.5rem); margin-bottom: 0; text-align: center; background: radial-gradient(58% 95% at 50% 100%, #211a0f, transparent 72%); }
+.lit .say { margin-inline: auto; }
+/* Seven weeks on one line. A filled mark is a meeting with the pastor. */
+.weeks > li { position: relative; display: grid; gap: 0.35rem 2.5rem; padding: 0 0 2.75rem 2.5rem; }
+.weeks > li::before { content: ""; position: absolute; left: 6px; top: 0.9rem; bottom: -0.9rem; width: 1px; background: #4a4029; }
+.weeks > li:last-child { padding-bottom: 0; }
+.weeks > li:last-child::before { display: none; }
+.weeks > li::after { content: ""; position: absolute; left: 0; top: 0.5rem; width: 13px; height: 13px; border-radius: 50%; border: 1px solid #c9a227; background: #0a0908; }
+.weeks > li.both::after { background: #c9a227; }
+@media (min-width: 768px) { .weeks > li { grid-template-columns: 11rem 1fr; } }
+.proofs { display: grid; gap: 2.5rem; }
+.proofs dd { margin-top: 0.75rem; font-family: var(--font-display); font-weight: 300; font-size: clamp(1.6rem, 2.3vw, 2.1rem); line-height: 1.2; letter-spacing: -0.012em; text-wrap: balance; }
+@media (min-width: 900px) {
+  .proofs { grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .proofs > div { padding-inline: 2.75rem; border-left: 1px solid #3a352b; }
+  .proofs > div:first-child { padding-left: 0; border-left: 0; }
+}
+.host .wrap { display: grid; gap: 2rem 5rem; }
+.host img { width: min(80%, 22rem); height: auto; margin-inline: auto; padding-top: 3.5rem; align-self: end; }
+.host .lede { padding-bottom: 5.5rem; }
+@media (min-width: 1024px) {
+  .host .wrap { grid-template-columns: 26rem 1fr; align-items: center; }
+  .host img { width: 100%; }
+  .host .lede { padding-block: 6rem; max-width: 40rem; }
+  .options { column-gap: 2.75rem; }
+  .options > li.main { background: #171410; padding-inline: 1.75rem; }
+}
