@@ -21,6 +21,8 @@ export const BOOTCAMP = {
   name: "The Executive Pastor Bootcamp",
   price: "$1,500",
   smallChurchPrice: "$300",
+  privatePrice: "$5,000",
+  deskPrice: "$290",
 } as const;
 
 export const STATS = [

@@ -54,11 +54,51 @@ const moved = [
   ["The time", "It stays off your pastor’s desk for four straight weeks."],
 ];
 
+const options = [
+  {
+    name: "The Executive Pastor Desk",
+    price: BOOTCAMP.deskPrice,
+    per: "a year",
+    how: "On your own. Opening soon.",
+    rows: [
+      ["Choose this if", "You want answers and tools for this week, and you don’t need meetings."],
+      ["Time with Steve", "None. Everything is written and recorded for you."],
+      ["What you get", "Answers for what lands on your desk, short lessons, videos, and the Budget Center tools."],
+      ["To begin", "I’ll announce it in the Briefing when it’s ready."],
+    ],
+  },
+  {
+    name: "The Bootcamp",
+    price: BOOTCAMP.price,
+    per: "per church",
+    how: "With Steve and other churches",
+    main: true,
+    rows: [
+      ["Choose this if", "You and your pastor are ready to move five responsibilities, and you’d like to learn beside other churches."],
+      ["Time with Steve", "Seven 90-minute group meetings and two private calls."],
+      ["What you get", "Five finished Handoff Cards, your first Budget Center, and a year of the Desk."],
+      ["To begin", "Book a free call. A group starts when three churches are ready."],
+    ],
+  },
+  {
+    name: "The Private Bootcamp",
+    price: BOOTCAMP.privatePrice,
+    per: "per church",
+    how: "With Steve, only your church",
+    rows: [
+      ["Choose this if", "You need to speak more freely, or you can’t make the group’s dates."],
+      ["Time with Steve", "Seven one-hour meetings, on dates we choose together."],
+      ["What you get", "The same five handoffs and first Budget Center, built around your church, and a year of the Desk."],
+      ["To begin", "Book a free call. I take one church at a time."],
+    ],
+  },
+];
+
 const terms = [
-  ["What you’ll leave with", "Five finished Handoff Cards, each with your pastor’s agreement."],
+  ["Who it covers", "You and your pastor, for all 90 days."],
   ["After the 90 days", "You’ll keep the Desk for a full year, with answers, lessons, and videos for whatever comes next."],
   ["If it isn’t right", "Tell me before the third meeting and I’ll refund your church in full."],
-  ["If cost is the obstacle", `One seat in each group is ${BOOTCAMP.smallChurchPrice} for a small church that couldn’t come otherwise. Ask on the call.`],
+  ["If cost is the obstacle", `One seat in each group Bootcamp is ${BOOTCAMP.smallChurchPrice} for a small church that couldn’t come otherwise. Ask on the call.`],
 ];
 
 const faqs = [
@@ -308,14 +348,29 @@ export default function BootcampPage() {
 
       <section className="pt-28 pb-28">
         <div className="wrap">
-          <h2 className="display-xl text-bone">
-            {BOOTCAMP.price}{" "}
-            <span className="display-md text-ash whitespace-nowrap">per church</span>
-          </h2>
-          <p className="lede mt-6 max-w-2xl">
-            One price covers you and your pastor for all 90 days, and a year of the
-            Executive Pastor Desk.
-          </p>
+          <SectionHeading subtitle="Not sure which one fits? Book a call, and I’ll help you choose.">
+            Choose the help you need
+          </SectionHeading>
+          <ul className="options mt-16">
+            {options.map((o) => (
+              <li key={o.name} className={o.main ? "main" : undefined}>
+                <div>
+                  <h3 className="display-md text-bone">{o.name}</h3>
+                  <p className="mt-2 text-ash">{o.how}</p>
+                </div>
+                <p className="price text-bone">
+                  {o.price} <span className="text-ash">{o.per}</span>
+                </p>
+                {o.rows.map(([t, d]) => (
+                  <div key={t} className="border-t border-border pt-4 pb-6">
+                    <p className="text-gold">{t}</p>
+                    <p className="mt-1 text-bone/80 leading-relaxed">{d}</p>
+                  </div>
+                ))}
+              </li>
+            ))}
+          </ul>
+          <h3 className="mt-20 display-md text-bone">With either Bootcamp</h3>
           <Rows items={terms} />
           <BookCall>
             We&rsquo;ll talk through your church and the five responsibilities you

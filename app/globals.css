@@ -225,3 +225,14 @@ p { text-wrap: pretty; }
 .handoff-card h3 { font-family: var(--font-display); font-size: 2rem; line-height: 1.1; }
 .handoff-card dl { margin-top: 1.1rem; }
 .handoff-card dl > div { padding-block: 0.7rem; border-top: 1px solid #b9b09c; }
+
+/* Paid options: three columns that share rows, so each answer lines up with the one beside it. */
+.options { display: grid; gap: 4.5rem 3.5rem; }
+.options > li { border-top: 1px solid #3a352b; padding-top: 1.75rem; }
+.options > li.main { border-top-color: #c9a227; }
+.options .price { font-family: var(--font-display); font-weight: 300; font-size: clamp(3rem, 4.6vw, 4.4rem); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: lining-nums; padding-block: 1.75rem 2rem; }
+.options .price span { font-size: 1.5rem; letter-spacing: 0; white-space: nowrap; }
+@media (min-width: 900px) {
+  .options { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); row-gap: 0; }
+  .options > li { display: grid; grid-row: span 6; grid-template-rows: subgrid; }
+}
