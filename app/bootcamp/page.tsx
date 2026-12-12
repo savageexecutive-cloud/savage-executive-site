@@ -58,7 +58,7 @@ const terms = [
 const faqs = [
   ["Does my pastor have to come?", "Yes, to three meetings. Authority has to come from the person who holds it. We put those dates on the calendar before you pay."],
   ["My title isn’t executive pastor.", "That’s fine. If you’re taking on operations with your pastor’s trust, this is for you."],
-  ["When does the first group begin?", "When four to six churches are ready. Ask me about dates on the call."],
+  ["When does the first group begin?", "As soon as three churches are ready. Ask me about dates on the call."],
   ["What will other churches hear?", "Only what you choose to share. Personnel names and church finances stay out of the group. Use the private calls for anything sensitive."],
   ["What if I’m already full?", "Then we decide what you’ll stop, or hand to someone else, before you take on more."],
   ["Does our board need to approve?", "Your bylaws and policies come first. Anything beyond your pastor’s authority goes to your board or deacons."],
@@ -183,7 +183,7 @@ export default function BootcampPage() {
             ))}
           </ol>
           <p className="lede mt-10 max-w-3xl">
-            Four to six churches meet by video for 90 minutes, every other week.
+            Three to six churches meet by video for 90 minutes, every other week.
             Your church also gets two private calls. Plan on about two hours a
             week for you, and one for your pastor.
           </p>
@@ -276,10 +276,9 @@ export default function BootcampPage() {
 
       <section className="pb-28">
         <div className="wrap">
-          <h2 className="display-xl text-bone">{BOOTCAMP.firstGroupPrice}</h2>
+          <h2 className="display-xl text-bone">{BOOTCAMP.price}</h2>
           <p className="lede mt-6 max-w-2xl">
-            For the first group. One price covers you and your pastor. Later
-            groups are {BOOTCAMP.price}.
+            One price covers you and your pastor for all 90 days.
           </p>
           <Rows items={terms} />
           <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4">

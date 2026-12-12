@@ -19,7 +19,6 @@ export const NAV_LINKS = [
 
 export const BOOTCAMP = {
   name: "The Executive Pastor Bootcamp",
-  firstGroupPrice: "$750",
   price: "$1,500",
   smallChurchPrice: "$300",
 } as const;
