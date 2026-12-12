@@ -51,6 +51,7 @@ const moved = [
 
 const terms = [
   ["What you’ll leave with", "Five finished Handoff Cards, each with your pastor’s agreement."],
+  ["After the 90 days", "You’ll keep the Desk for a full year, with answers, lessons, and videos for whatever comes next."],
   ["If it isn’t right", "Tell me before the third meeting and I’ll refund your church in full."],
   ["If cost is the obstacle", `One seat in each group is ${BOOTCAMP.smallChurchPrice} for a small church that couldn’t come otherwise. Ask on the call.`],
 ];
@@ -278,7 +279,8 @@ export default function BootcampPage() {
         <div className="wrap">
           <h2 className="display-xl text-bone">{BOOTCAMP.price}</h2>
           <p className="lede mt-6 max-w-2xl">
-            One price covers you and your pastor for all 90 days.
+            One price covers you and your pastor for all 90 days, and a year of the
+            Executive Pastor Desk.
           </p>
           <Rows items={terms} />
           <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4">
