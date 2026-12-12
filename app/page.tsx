@@ -147,14 +147,14 @@ export default function Home() {
       <section className="pb-28">
         <div className="wrap grid md:grid-cols-2 gap-x-20 gap-y-12 border-t border-border pt-16">
           <div>
-            <h2 className="display-md text-bone">Want help with your week?</h2>
+            <h2 className="display-md text-bone">Given the work, but not the decision?</h2>
             <p className="mt-4 text-ash max-w-md">
-              The Monday Reset is one ninety-minute session and a written weekly
-              rhythm built for the job you actually have.
+              The Executive Pastor Bootcamp helps you and your pastor move five
+              responsibilities in 90 days, with clear limits for each.
             </p>
             <p className="mt-5">
-              <Link href="/services" className="arrow-link">
-                See the Monday Reset
+              <Link href="/bootcamp" className="arrow-link">
+                See the Bootcamp
               </Link>
             </p>
           </div>

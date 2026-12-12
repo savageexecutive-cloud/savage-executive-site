@@ -20,13 +20,15 @@ Next.js 15 marketing site for savageexecutive.com. Rebuilt from Kajabi.
 - `/about` — Bio, convictions, credentials
 - `/speaking` — Speaking topics, venues, differentiators
 - `/podcast` — YouTube embed + platform links
-- `/services` — The Monday Reset (the one offer)
+- `/bootcamp` — The Executive Pastor Bootcamp (the one public offer; private work only by request)
+- `/services` — redirects to /bootcamp
+- `/workspace` — proxied to a separate private Vercel project (paid curriculum). This repo is PUBLIC: never commit curriculum, workbooks, or access codes here
 - `/briefing` — newsletter landing page
-- `/executive-partnership` — redirects to /services
+- `/executive-partnership` — redirects to /bootcamp
 - `/ceo-cashflow` — Course landing + waitlist
 - `/ministry` — Consulting inquiry form
 
 ## Integrations
-- Calendly: Book a Clarity Call (all CTAs link externally)
+- Calendly: Book a free call (all CTAs link externally)
 - Stripe: Infrastructure ready, not live yet
 - Forms: `/api/contact` and `/api/waitlist` (TODO: wire to email service)

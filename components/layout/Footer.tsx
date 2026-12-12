@@ -2,7 +2,7 @@ import Link from "next/link";
 import { SITE } from "@/lib/constants";
 
 const serviceLinks = [
-  { label: "The Monday Reset", href: "/services" },
+  { label: "Executive Pastor Bootcamp", href: "/bootcamp" },
   { label: "Speaking & Keynotes", href: "/speaking" },
 ];
 

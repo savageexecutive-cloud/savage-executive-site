@@ -213,7 +213,7 @@ export default function AboutPage() {
           <h2 className="display-xl text-bone">Bring me your Monday.</h2>
           <div className="mt-10">
             <Button href={SITE.calendlyUrl} external>
-              Book a clarity call
+              Book a free call
             </Button>
           </div>
         </div>

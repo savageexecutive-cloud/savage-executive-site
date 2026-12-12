@@ -465,7 +465,7 @@ export function ScorecardAssessment() {
               Want Personalized Help?
             </p>
             <h3 className="text-2xl font-display text-bone">
-              Book a Clarity Call
+              Book a free call
             </h3>
             <p className="mt-3 text-bone/80 text-sm max-w-md mx-auto leading-relaxed">
               Let&rsquo;s talk about where you are, where you want to be, and how

@@ -10,19 +10,18 @@ export const SITE = {
 } as const;
 
 export const NAV_LINKS = [
-  { label: "Monday Reset", href: "/services" },
+  { label: "Bootcamp", href: "/bootcamp" },
   { label: "The Briefing", href: "/briefing" },
   { label: "Podcast", href: "/podcast" },
   { label: "Writing", href: "/blog" },
   { label: "About", href: "/about" },
 ] as const;
 
-export const RESET = {
-  name: "The Monday Reset",
-  price: "$750",
-  foundingPrice: "$400",
-  foundingSeats: 3,
-  perMonth: 4,
+export const BOOTCAMP = {
+  name: "The Executive Pastor Bootcamp",
+  firstGroupPrice: "$750",
+  price: "$1,500",
+  smallChurchPrice: "$300",
 } as const;
 
 export const STATS = [
