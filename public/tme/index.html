@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Money Executive | A Savage Executive program</title>
+<meta name="description" content="An eight-session course that teaches you to run your household money the way a good executive runs an organization. Church and workplace editions. Join the waitlist.">
+<!-- Holding page. Kept out of search until the name clears its trademark search. Remove this line to allow indexing. -->
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Money Executive">
+<meta property="og:description" content="Run your household money the way a good executive runs an organization. Join the waitlist.">
+<meta property="og:image" content="https://themoneyexecutive.com/tme/tme-app-icon-512.png">
+<meta name="theme-color" content="#F7F4EC">
+<link rel="icon" type="image/png" sizes="32x32" href="/tme/tme-favicon-32.png">
+<link rel="apple-touch-icon" href="/tme/tme-apple-touch-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+  /* Ledger brand tokens (from the brand kit, tme-tokens.css) */
+  :root {
+    --paper: #F7F4EC; --surface: #FFFFFF; --muted: #EFEBE0; --line: #E2DCCB;
+    --navy: #13233A; --slate: #4A5568; --on-navy: #F7F4EC; --on-navy-muted: #C9D1DC;
+    --gold-rule: #C9A227; --gold-deep: #7A5E10; --gold-deep-hover: #644D0D;
+    --display: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --body: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+    --radius: 8px; --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--slate);
+    font-family: var(--body); font-size: 1.0625rem; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 44rem; margin: 0 auto; padding: 0 1.5rem; }
+  header.wrap { padding-top: 3.5rem; }
+  .logo { display: block; width: 100%; max-width: 340px; height: auto; }
+  main.wrap { padding-top: 3rem; padding-bottom: 4rem; }
+  .eyebrow {
+    margin: 0; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--gold-deep);
+  }
+  h1 {
+    margin: 0.75rem 0 0; font-family: var(--display); font-weight: 600;
+    font-size: clamp(2.25rem, 6vw, 3.25rem); line-height: 1.1; color: var(--navy);
+    letter-spacing: -0.01em;
+  }
+  .lede { margin: 1.5rem 0 0; font-size: 1.1875rem; color: var(--slate); }
+  .rule { width: 56px; height: 3px; background: var(--gold-rule); border: 0; margin: 2.75rem 0; }
+  .editions { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  @media (min-width: 640px) { .editions { grid-template-columns: 1fr 1fr; } }
+  .edition {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 1.25rem 1.25rem 1.375rem;
+  }
+  .chip {
+    display: inline-block; padding: 0.25rem 0.75rem; border-radius: 999px;
+    font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em;
+  }
+  .chip-church { background: var(--gold-deep); color: #FFFFFF; }
+  .chip-workplace { background: var(--navy); color: var(--on-navy); }
+  .edition p { margin: 0.75rem 0 0; font-size: 0.9375rem; }
+
+  .signup {
+    margin-top: 3rem; background: var(--navy); color: var(--on-navy);
+    border-radius: 12px; padding: 2rem 1.5rem; position: relative; overflow: hidden;
+  }
+  @media (min-width: 640px) { .signup { padding: 2.5rem; } }
+  .signup::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--gold-rule);
+  }
+  .signup h2 {
+    margin: 0; font-family: var(--display); font-weight: 600; font-size: 1.5rem;
+    line-height: 1.25; color: var(--on-navy);
+  }
+  .signup .note { margin: 0.5rem 0 0; color: var(--on-navy-muted); font-size: 0.9375rem; }
+  fieldset { border: 0; margin: 1.5rem 0 0; padding: 0; }
+  legend { padding: 0; font-size: 0.9375rem; color: var(--on-navy-muted); }
+  .choices { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.625rem; }
+  .choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .choice span {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.125rem;
+    border: 1px solid rgba(201, 209, 220, 0.45); border-radius: 999px; cursor: pointer;
+    font-size: 0.9375rem; color: var(--on-navy); transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+  }
+  .choice span:hover { border-color: var(--gold-rule); }
+  .choice input:checked + span { border-color: var(--gold-rule); background: rgba(201, 162, 39, 0.16); }
+  .choice input:focus-visible + span { outline: 2px solid var(--gold-rule); outline-offset: 2px; }
+  .row { display: flex; flex-direction: column; gap: 0.625rem; margin-top: 1.25rem; }
+  @media (min-width: 560px) { .row { flex-direction: row; } }
+  .row input[type="email"] {
+    flex: 1; min-height: 48px; padding: 0 1rem; border-radius: var(--radius);
+    border: 1px solid transparent; background: var(--paper); color: var(--navy);
+    font: inherit; font-size: 1rem;
+  }
+  .row input[type="email"]:focus { outline: 2px solid var(--gold-rule); outline-offset: 1px; }
+  .row button {
+    min-height: 48px; padding: 0 1.375rem; border: 0; border-radius: var(--radius);
+    background: var(--gold-rule); color: var(--navy); font: inherit; font-weight: 600;
+    cursor: pointer; transition: filter 0.2s var(--ease);
+  }
+  .row button:hover { filter: brightness(1.08); }
+  .row button:focus-visible { outline: 2px solid var(--on-navy); outline-offset: 2px; }
+  .row button[disabled] { opacity: 0.7; cursor: wait; }
+  .fine { margin: 0.875rem 0 0; font-size: 0.8125rem; color: var(--on-navy-muted); }
+  .error { margin: 0.75rem 0 0; color: #F2B8A8; font-size: 0.9375rem; }
+  .done h2 { margin-top: 0; }
+
+  footer.wrap { padding-top: 0; padding-bottom: 2.5rem; font-size: 0.875rem; }
+  footer.wrap p { border-top: 1px solid var(--line); padding-top: 1.75rem; }
+  footer p { margin: 0; }
+  footer a { color: var(--gold-deep); text-decoration: underline; text-underline-offset: 3px; }
+  footer a:hover { color: var(--gold-deep-hover); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+  <header class="wrap">
+    <img class="logo" src="/tme/tme-logo-primary.svg" width="568" height="138"
+         alt="The Money Executive, a Savage Executive program">
+  </header>
+
+  <main class="wrap">
+    <p class="eyebrow">Coming in 2027</p>
+    <h1>Run your household like a well-led company.</h1>
+    <p class="lede">
+      The Money Executive is an eight-session course that teaches you to lead
+      your money the way a good executive leads an organization. Read the
+      numbers. Write the plan. Strengthen the balance sheet. Build something
+      that outlasts you.
+    </p>
+    <p class="lede">
+      It is taught by Steve Smith, who oversees the operations and finances of
+      a large ministry, where his team has finished under budget twelve years
+      in a row. The same habits work at a kitchen table.
+    </p>
+
+    <hr class="rule">
+
+    <ul class="editions" aria-label="Two editions">
+      <li class="edition">
+        <span class="chip chip-church">Church Edition</span>
+        <p>For churches and small groups. The same system, grounded in Scripture, with a companion lesson for each group gathering.</p>
+      </li>
+      <li class="edition">
+        <span class="chip chip-workplace">Workplace Edition</span>
+        <p>For employers who want to help their people. Practical, plain spoken, and offered as a benefit through work.</p>
+      </li>
+    </ul>
+
+    <section class="signup" aria-labelledby="signup-title">
+      <form id="waitlist" novalidate>
+        <h2 id="signup-title">Hear first when it opens.</h2>
+        <p class="note">Join the waitlist and you will get one email when The Money Executive launches.</p>
+        <fieldset>
+          <legend>Which edition interests you?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="edition" value="church"><span>Church</span></label>
+            <label class="choice"><input type="radio" name="edition" value="workplace"><span>Workplace</span></label>
+            <label class="choice"><input type="radio" name="edition" value="both"><span>Both</span></label>
+          </div>
+        </fieldset>
+        <div class="row">
+          <input type="email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required>
+          <button type="submit">Join the waitlist</button>
+        </div>
+        <p class="error" role="alert" hidden></p>
+        <p class="fine">No spam. Unsubscribe anytime.</p>
+      </form>
+      <div class="done" role="status" hidden>
+        <h2>You are on the list.</h2>
+        <p class="note">Watch your inbox for a note from Steve when The Money Executive opens.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>The Money Executive is a program of <a href="https://savageexecutive.com">Savage Executive</a>. &copy; <span id="year">2026</span> Savage Executive.</p>
+  </footer>
+
+  <script>
+    (function () {
+      var form = document.getElementById("waitlist");
+      var done = document.querySelector(".done");
+      var error = form.querySelector(".error");
+      var button = form.querySelector("button");
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var email = form.email.value.trim();
+        var picked = form.querySelector('input[name="edition"]:checked');
+        error.hidden = true;
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          error.textContent = "Please enter a valid email address.";
+          error.hidden = false;
+          form.email.focus();
+          return;
+        }
+        button.disabled = true;
+        button.textContent = "Sending...";
+        fetch("/api/money-executive-waitlist", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: email, edition: picked ? picked.value : undefined })
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error("failed");
+            form.hidden = true;
+            done.hidden = false;
+          })
+          .catch(function () {
+            error.textContent = "That did not go through. Please try again in a moment.";
+            error.hidden = false;
+            button.disabled = false;
+            button.textContent = "Join the waitlist";
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
