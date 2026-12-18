@@ -5,379 +5,391 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Money Executive | A Savage Executive program</title>
 <meta name="description" content="An eight-session course from Steve Smith that teaches you to run your household money the way a good executive runs an organization. Church and Workplace editions. Join the waitlist.">
-<!-- Holding page. Kept out of search until the name clears its trademark search. Remove this line to allow indexing. -->
+<!-- Kept out of search until the name clears its trademark search. Remove this line to allow indexing. -->
 <meta name="robots" content="noindex, follow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Money Executive">
-<meta property="og:description" content="Run your household money the way a good executive runs an organization. Join the waitlist.">
-<meta property="og:image" content="https://themoneyexecutive.com/tme/tme-app-icon-512.png">
+<meta property="og:description" content="Run your household like a well-led company. An eight-session course from Steve Smith. Join the waitlist.">
+<meta property="og:image" content="https://www.themoneyexecutive.com/tme/tme-app-icon-512.png">
 <meta name="theme-color" content="#F7F4EC">
 <link rel="icon" type="image/png" sizes="32x32" href="/tme/tme-favicon-32.png">
 <link rel="apple-touch-icon" href="/tme/tme-apple-touch-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&family=Source+Sans+3:wght@400;500;600&display=swap">
 <style>
-  /* Ledger brand tokens (from the brand kit, tme-tokens.css) */
+  /* Ledger brand tokens (brand kit: tme-tokens.css) */
   :root {
-    --paper: #F7F4EC; --surface: #FFFFFF; --muted: #EFEBE0; --line: #E2DCCB;
-    --navy: #13233A; --slate: #4A5568; --on-navy: #F7F4EC; --on-navy-muted: #C9D1DC;
+    --paper: #F7F4EC; --surface: #FFFFFF; --muted: #EFEBE0; --line: #E2DCCB; --line-strong: #CFC6AE;
+    --navy: #13233A; --slate: #4A5568; --on-navy: #F7F4EC; --on-navy-muted: #AEB9C7;
     --gold-rule: #C9A227; --gold-deep: #7A5E10; --gold-deep-hover: #644D0D;
     --display: "Source Serif 4", Georgia, "Times New Roman", serif;
     --body: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
-    --radius: 8px; --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --gutter: clamp(1.5rem, 5vw, 4rem);
   }
   *, *::before, *::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   body {
     margin: 0; background: var(--paper); color: var(--slate);
-    font-family: var(--body); font-size: 1.0625rem; line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
+    font-family: var(--body); font-size: 1.0625rem; line-height: 1.65;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   }
-  .wrap { max-width: 44rem; margin: 0 auto; padding: 0 1.5rem; }
-  header.wrap { padding-top: 3.5rem; }
-  .logo { display: block; width: 100%; max-width: 340px; height: auto; }
-  main.wrap { padding-top: 3rem; padding-bottom: 4rem; }
-  .eyebrow {
-    margin: 0; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.16em;
-    text-transform: uppercase; color: var(--gold-deep);
-  }
-  h1 {
-    margin: 0.75rem 0 0; font-family: var(--display); font-weight: 600;
-    font-size: clamp(2.25rem, 6vw, 3.25rem); line-height: 1.1; color: var(--navy);
-    letter-spacing: -0.01em;
-  }
-  .lede { margin: 1.5rem 0 0; font-size: 1.1875rem; color: var(--slate); }
-  .rule { width: 56px; height: 3px; background: var(--gold-rule); border: 0; margin: 2.75rem 0; }
-  .editions { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
-  @media (min-width: 640px) { .editions { grid-template-columns: 1fr 1fr; } }
-  .edition {
-    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 1.25rem 1.25rem 1.375rem;
-  }
-  .chip {
-    display: inline-block; padding: 0.25rem 0.75rem; border-radius: 999px;
-    font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em;
-  }
-  .chip-church { background: var(--gold-deep); color: #FFFFFF; }
-  .chip-workplace { background: var(--navy); color: var(--on-navy); }
-  .edition p { margin: 0.75rem 0 0; font-size: 0.9375rem; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  .container { max-width: 76rem; margin: 0 auto; padding: 0 var(--gutter); }
+  em { font-style: italic; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 500; color: var(--navy); margin: 0; text-wrap: balance; }
+  p { margin: 0; }
 
-  .signup {
-    margin-top: 3rem; background: var(--navy); color: var(--on-navy);
-    border-radius: 12px; padding: 2rem 1.5rem; position: relative; overflow: hidden;
-  }
-  @media (min-width: 640px) { .signup { padding: 2.5rem; } }
-  .signup::before {
-    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--gold-rule);
-  }
-  .signup h2 {
-    margin: 0; font-family: var(--display); font-weight: 600; font-size: 1.5rem;
-    line-height: 1.25; color: var(--on-navy);
-  }
-  .signup .note { margin: 0.5rem 0 0; color: var(--on-navy-muted); font-size: 0.9375rem; }
-  fieldset { border: 0; margin: 1.5rem 0 0; padding: 0; }
-  legend { padding: 0; font-size: 0.9375rem; color: var(--on-navy-muted); }
-  .choices { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.625rem; }
-  .choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .choice span {
-    display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.125rem;
-    border: 1px solid rgba(201, 209, 220, 0.45); border-radius: 999px; cursor: pointer;
-    font-size: 0.9375rem; color: var(--on-navy); transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
-  }
-  .choice span:hover { border-color: var(--gold-rule); }
-  .choice input:checked + span { border-color: var(--gold-rule); background: rgba(201, 162, 39, 0.16); }
-  .choice input:focus-visible + span { outline: 2px solid var(--gold-rule); outline-offset: 2px; }
-  .row { display: flex; flex-direction: column; gap: 0.625rem; margin-top: 1.25rem; }
-  @media (min-width: 560px) { .row { flex-direction: row; } }
-  .row input[type="email"] {
-    flex: 1; min-height: 48px; padding: 0 1rem; border-radius: var(--radius);
-    border: 1px solid transparent; background: var(--paper); color: var(--navy);
-    font: inherit; font-size: 1rem;
-  }
-  .row input[type="email"]:focus { outline: 2px solid var(--gold-rule); outline-offset: 1px; }
-  .row button {
-    min-height: 48px; padding: 0 1.375rem; border: 0; border-radius: var(--radius);
-    background: var(--gold-rule); color: var(--navy); font: inherit; font-weight: 600;
-    cursor: pointer; transition: filter 0.2s var(--ease);
-  }
-  .row button:hover { filter: brightness(1.08); }
-  .row button:focus-visible { outline: 2px solid var(--on-navy); outline-offset: 2px; }
-  .row button[disabled] { opacity: 0.7; cursor: wait; }
-  .fine { margin: 0.875rem 0 0; font-size: 0.8125rem; color: var(--on-navy-muted); }
-  .error { margin: 0.75rem 0 0; color: #F2B8A8; font-size: 0.9375rem; }
-  .done h2 { margin-top: 0; }
+  /* Top bar */
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-top: 2rem; padding-bottom: 2rem; }
+  .topbar img { width: 230px; }
+  .topbar nav { display: flex; align-items: center; gap: 2rem; font-size: 0.9375rem; }
+  .topbar nav a { text-decoration: none; color: var(--slate); }
+  .topbar nav a:hover { color: var(--navy); }
+  .topbar nav .cta { color: var(--gold-deep); font-weight: 600; border-bottom: 1px solid var(--gold-rule); padding-bottom: 2px; }
+  @media (max-width: 720px) { .topbar nav .hide-sm { display: none; } .topbar img { width: 190px; } }
 
-  footer.wrap { padding-top: 0; padding-bottom: 2.5rem; font-size: 0.875rem; }
-  footer.wrap p { border-top: 1px solid var(--line); padding-top: 1.75rem; }
-  footer p { margin: 0; }
-  footer a { color: var(--gold-deep); text-decoration: underline; text-underline-offset: 3px; }
-  footer a:hover { color: var(--gold-deep-hover); }
+  /* Hero */
+  .hero { padding-top: clamp(3rem, 9vw, 7.5rem); padding-bottom: clamp(3rem, 7vw, 5.5rem); }
+  .kicker { font-size: 0.875rem; letter-spacing: 0.02em; color: var(--slate); display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center; }
+  .kicker::before { content: ""; width: 48px; height: 3px; background: var(--gold-rule); display: inline-block; }
+  @media (max-width: 600px) { .kicker { flex-direction: column; align-items: flex-start; gap: 0.75rem; } .kicker::before { margin-bottom: 0.25rem; } }
+  .hero h1 {
+    margin-top: 2rem; font-weight: 400; letter-spacing: -0.02em;
+    font-size: clamp(2.75rem, 7.6vw, 6.25rem); line-height: 1.02; max-width: 15ch;
+  }
+  .hero h1 em { color: var(--gold-deep); }
+  .hero-body { display: grid; gap: 2.5rem; margin-top: clamp(2rem, 4vw, 3rem); }
+  @media (min-width: 900px) { .hero-body { grid-template-columns: 1.1fr 1fr; gap: 5rem; align-items: end; } }
+  .hero-body p { font-size: 1.1875rem; max-width: 34rem; }
+
+  /* Waitlist form (used twice) */
+  .waitlist-form { max-width: 30rem; }
+  .field { display: flex; align-items: stretch; border-bottom: 1px solid var(--navy); }
+  .field input {
+    flex: 1; min-width: 0; min-height: 52px; border: 0; background: transparent; padding: 0;
+    font: inherit; font-size: 1.0625rem; color: var(--navy);
+  }
+  .field input::placeholder { color: #8A8F98; }
+  .field input:focus { outline: none; }
+  .field:focus-within { border-bottom-color: var(--gold-deep); box-shadow: 0 1px 0 var(--gold-deep); }
+  .field button {
+    border: 0; background: transparent; padding: 0 0 0 1rem; cursor: pointer;
+    font: inherit; font-weight: 600; color: var(--gold-deep); white-space: nowrap;
+  }
+  .field button:hover { color: var(--gold-deep-hover); }
+  .field button:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 2px; }
+  .field button[disabled] { opacity: 0.6; cursor: wait; }
+  .editions-pick { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0 0 0.75rem; padding: 0; border: 0; font-size: 0.9375rem; }
+  .editions-pick legend { padding: 0; margin-bottom: 0.375rem; float: left; width: 100%; color: var(--slate); }
+  .editions-pick label { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; cursor: pointer; color: var(--navy); }
+  .editions-pick input { accent-color: var(--gold-deep); width: 1rem; height: 1rem; margin: 0; }
+  .form-note { margin-top: 0.75rem; font-size: 0.875rem; color: var(--slate); }
+  .form-error { margin-top: 0.75rem; font-size: 0.9375rem; color: #9B2C2C; }
+  .form-done h3 { font-size: 1.75rem; }
+  .form-done p { margin-top: 0.5rem; }
+
+  /* Worksheet figure */
+  .figure { margin: 0; }
+  .figure img { border-radius: 2px; box-shadow: 0 1px 0 var(--line), 0 30px 60px -30px rgba(19, 35, 58, 0.45); }
+  .figure figcaption { margin-top: 1rem; font-size: 0.875rem; color: var(--slate); max-width: 40rem; }
+
+  /* Editorial sections: margin label + content */
+  .section { padding-top: clamp(4rem, 9vw, 7.5rem); padding-bottom: clamp(1rem, 3vw, 2rem); }
+  .row { display: grid; gap: 1.5rem; border-top: 1px solid var(--line-strong); padding-top: 1.5rem; }
+  @media (min-width: 900px) { .row { grid-template-columns: 14rem 1fr; gap: 3rem; } }
+  .label { font-size: 0.875rem; color: var(--slate); }
+  .label b { display: block; font-weight: 600; color: var(--navy); }
+  .statement { font-family: var(--display); font-weight: 400; font-size: clamp(1.875rem, 3.6vw, 3rem); line-height: 1.15; color: var(--navy); letter-spacing: -0.01em; max-width: 22ch; }
+  .statement em { color: var(--gold-deep); }
+  .prose { max-width: 38rem; margin-top: 1.75rem; }
+  .prose p + p { margin-top: 1rem; }
+
+  /* Contents list */
+  .contents { list-style: none; margin: 2.5rem 0 0; padding: 0; }
+  .contents li { display: grid; grid-template-columns: 3rem 1fr; gap: 0 1rem; padding: 1.125rem 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .contents li:first-child { border-top: 1px solid var(--line); }
+  @media (min-width: 720px) { .contents li { grid-template-columns: 3.5rem 1fr 1fr; } }
+  .contents .n { font-family: var(--display); font-size: 1.125rem; color: var(--gold-deep); font-variant-numeric: tabular-nums lining-nums; }
+  .contents .t { font-family: var(--display); font-size: clamp(1.375rem, 2.2vw, 1.75rem); line-height: 1.2; color: var(--navy); }
+  .contents .s { grid-column: 2; color: var(--slate); }
+  @media (min-width: 720px) { .contents .s { grid-column: 3; } }
+  .footnote { margin-top: 1.5rem; font-size: 0.9375rem; max-width: 38rem; }
+
+  /* Editions */
+  .editions { display: grid; gap: 3rem; margin-top: 0.25rem; }
+  @media (min-width: 900px) { .editions { grid-template-columns: 1fr 1fr; gap: 0; } .editions > div + div { border-left: 1px solid var(--line-strong); padding-left: 3rem; } .editions > div:first-child { padding-right: 3rem; } }
+  .editions h3 { font-size: clamp(1.75rem, 2.8vw, 2.25rem); line-height: 1.15; }
+  .editions .for { margin-top: 0.5rem; font-size: 0.9375rem; color: var(--gold-deep); font-weight: 600; }
+  .editions p.desc { margin-top: 1rem; }
+  .editions ul { list-style: none; margin: 1.5rem 0 0; padding: 0; }
+  .editions li { padding: 0.75rem 0; border-top: 1px solid var(--line); }
+  .editions li:last-child { border-bottom: 1px solid var(--line); }
+
+  /* Steve */
+  .steve { background: var(--navy); color: var(--on-navy-muted); margin-top: clamp(4rem, 9vw, 7.5rem); overflow: hidden; }
+  .steve .container { display: grid; gap: 2.5rem; padding-top: clamp(3.5rem, 7vw, 6rem); }
+  @media (min-width: 900px) { .steve .container { grid-template-columns: 5fr 7fr; gap: 4.5rem; align-items: end; } }
+  .steve .portrait { order: 2; }
+  @media (min-width: 900px) { .steve .portrait { order: 0; } }
+  .steve .portrait img { width: 100%; max-width: 440px; margin: 0 auto; }
+  .steve .note { padding-bottom: clamp(3rem, 7vw, 6rem); }
+  .steve .rule { width: 48px; height: 3px; background: var(--gold-rule); margin-bottom: 2rem; }
+  .steve .note p.big { font-family: var(--display); font-size: clamp(1.5rem, 2.6vw, 2.125rem); line-height: 1.3; color: var(--on-navy); }
+  .steve .note p.big span { color: var(--on-navy-muted); }
+  .steve .sig { margin-top: 2rem; font-size: 0.9375rem; }
+  .steve .sig b { display: block; color: var(--on-navy); font-weight: 600; }
+
+  /* Questions */
+  .qa { display: grid; gap: 2rem 4rem; }
+  @media (min-width: 900px) { .qa { grid-template-columns: 1fr 1fr; } }
+  .qa h3 { font-size: 1.3125rem; line-height: 1.3; }
+  .qa p { margin-top: 0.5rem; }
+
+  /* Closing */
+  .closing { padding-top: clamp(4rem, 9vw, 7.5rem); padding-bottom: clamp(4rem, 9vw, 7rem); }
+  .closing h2 { font-weight: 400; font-size: clamp(2.5rem, 5.6vw, 4.5rem); line-height: 1.05; letter-spacing: -0.02em; }
+  .closing h2 em { color: var(--gold-deep); }
+  .closing .grid { display: grid; gap: 2.5rem; }
+  @media (min-width: 900px) { .closing .grid { grid-template-columns: 1.1fr 1fr; gap: 5rem; align-items: end; } }
+
+  footer { padding-bottom: 2.5rem; font-size: 0.875rem; }
+  footer .foot { border-top: 1px solid var(--line-strong); padding-top: 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; }
+  footer a { color: var(--gold-deep); text-underline-offset: 3px; }
   [hidden] { display: none !important; }
-
-  /* Landing page additions */
-  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-  .topbar .logo { max-width: 260px; }
-  .toplink { flex-shrink: 0; font-weight: 600; font-size: 0.9375rem; color: var(--gold-deep); text-decoration: none; border-bottom: 2px solid var(--gold-rule); padding-bottom: 2px; }
-  .toplink:hover { color: var(--gold-deep-hover); }
-  @media (max-width: 479px) { .toplink { display: none; } }
-  .wide { max-width: 64rem; }
-  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
-  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.375rem; border-radius: var(--radius); font-weight: 600; text-decoration: none; }
-  .btn-primary { background: var(--gold-deep); color: #FFFFFF; }
-  .btn-primary:hover { background: var(--gold-deep-hover); }
-  .btn-ghost { border: 1px solid var(--line); color: var(--navy); background: var(--surface); }
-  .btn-ghost:hover { border-color: var(--gold-rule); }
-  .btn:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
-  .band { padding: 4.5rem 0; }
-  .band-muted { background: var(--muted); }
-  .band-navy { background: var(--navy); color: var(--on-navy-muted); }
-  .band-navy h2 { color: var(--on-navy); }
-  h2 { margin: 0.5rem 0 0; font-family: var(--display); font-weight: 600; font-size: clamp(1.75rem, 4vw, 2.25rem); line-height: 1.2; color: var(--navy); }
-  h3 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 1.1875rem; line-height: 1.3; color: var(--navy); }
-  h1, h2 { text-wrap: balance; }
-  .section-lede { margin: 1rem 0 0; max-width: 40rem; }
-  .gold-bar { display: block; width: 48px; height: 3px; background: var(--gold-rule); margin-bottom: 1.25rem; }
-  .quote { margin: 2rem 0 0; padding-left: 1.25rem; border-left: 3px solid var(--gold-rule); font-family: var(--display); font-weight: 600; font-size: 1.375rem; line-height: 1.35; color: var(--on-navy); max-width: 38rem; }
-  .sessions { list-style: none; margin: 2.25rem 0 0; padding: 0; display: grid; gap: 0.75rem; counter-reset: s; }
-  @media (min-width: 720px) { .sessions { grid-template-columns: 1fr 1fr; } }
-  .session { display: flex; gap: 1rem; align-items: baseline; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.25rem; }
-  .session .num { flex-shrink: 0; width: 2rem; font-family: var(--display); font-weight: 600; font-size: 1.25rem; color: var(--gold-deep); font-variant-numeric: tabular-nums; }
-  .session p { margin: 0.25rem 0 0; font-size: 0.9375rem; }
-  .steps { list-style: none; margin: 2.25rem 0 0; padding: 0; display: grid; gap: 1.25rem; }
-  @media (min-width: 720px) { .steps { grid-template-columns: repeat(3, 1fr); } }
-  .step { border-top: 3px solid var(--gold-rule); padding-top: 1rem; }
-  .step p { margin: 0.5rem 0 0; font-size: 0.9375rem; }
-  figure { margin: 2.5rem 0 0; }
-  figure img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
-  figcaption { margin-top: 0.75rem; font-size: 0.875rem; color: var(--slate); }
-  .editions-wide { display: grid; gap: 1rem; margin-top: 2.25rem; }
-  @media (min-width: 720px) { .editions-wide { grid-template-columns: 1fr 1fr; } }
-  .edition-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.75rem; }
-  .edition-card h3 { margin-top: 1rem; }
-  .edition-card p { margin: 0.75rem 0 0; font-size: 0.9375rem; }
-  .edition-card ul { margin: 1rem 0 0; padding-left: 1.125rem; font-size: 0.9375rem; }
-  .edition-card li + li { margin-top: 0.375rem; }
-  .about { display: grid; gap: 1.5rem; }
-  .about p { margin: 1rem 0 0; }
-  .facts { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
-  .facts li { border-left: 3px solid var(--gold-rule); padding-left: 1rem; }
-  .facts strong { display: block; font-family: var(--display); font-weight: 600; font-size: 1.75rem; color: var(--on-navy); font-variant-numeric: tabular-nums; }
-  .facts span { font-size: 0.9375rem; }
-  .faq { margin: 2rem 0 0; }
-  .faq details { border-top: 1px solid var(--line); padding: 1rem 0; }
-  .faq details:last-child { border-bottom: 1px solid var(--line); }
-  .faq summary { cursor: pointer; font-weight: 600; color: var(--navy); list-style-position: outside; }
-  .faq details p { margin: 0.625rem 0 0; }
-  .signup-band { padding: 1rem 0 4.5rem; }
-  .signup { margin-top: 0; max-width: 44rem; }
 </style>
 </head>
 <body>
-  <header class="wrap wide topbar">
-    <img class="logo" src="/tme/tme-logo-primary.svg" width="568" height="138"
-         alt="The Money Executive, a Savage Executive program">
-    <a class="toplink" href="#waitlist">Join the waitlist</a>
+  <header class="container topbar">
+    <a href="/" aria-label="The Money Executive home"><img src="/tme/tme-logo-primary.svg" width="568" height="138" alt="The Money Executive, a Savage Executive program"></a>
+    <nav aria-label="Page">
+      <a class="hide-sm" href="#course">The course</a>
+      <a class="hide-sm" href="#editions">Editions</a>
+      <a class="hide-sm" href="#steve">About Steve</a>
+      <a class="cta" href="#waitlist">Join the waitlist</a>
+    </nav>
   </header>
 
   <main>
-    <section class="wrap wide" style="padding-top: 3.5rem; padding-bottom: 4rem;">
-      <div style="max-width: 44rem;">
-        <p class="eyebrow">Coming in 2027</p>
-        <h1>Run your household like a well&#8209;led company.</h1>
-        <p class="lede">
-          The Money Executive is an eight-session course that teaches you to lead
-          your money the way a good executive leads an organization. Read the
-          numbers. Write the plan. Strengthen the balance sheet. Build something
-          that outlasts you.
+    <section class="container hero">
+      <p class="kicker"><span>An eight-session course from Steve Smith</span><span>Opening in 2027</span></p>
+      <h1>Run your household like a <em>well&#8209;led</em> company.</h1>
+      <div class="hero-body">
+        <p>
+          The Money Executive teaches you to manage your money the way a good
+          executive manages an organization: you learn to read your numbers,
+          put a plan in writing, and review it every month. There is a Church
+          Edition for congregations and small groups, and a Workplace Edition
+          for employers.
         </p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#waitlist">Join the waitlist</a>
-          <a class="btn btn-ghost" href="#inside">See what is inside</a>
+        <div>
+          <form class="waitlist-form" novalidate>
+            <div class="field">
+              <input type="email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required>
+              <button type="submit">Join the waitlist</button>
+            </div>
+            <p class="form-error" role="alert" hidden></p>
+            <p class="form-note">One email when it opens. Nothing else.</p>
+          </form>
+          <div class="form-done" role="status" hidden>
+            <h3>You are on the list.</h3>
+            <p>Watch for a note from Steve when The Money Executive opens.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="band band-navy">
-      <div class="wrap wide">
-        <p class="eyebrow" style="color: var(--gold-rule);">The idea</p>
-        <h2>You are the executive of your household.</h2>
-        <p class="section-lede">
-          A good CEO knows the numbers, writes the plan, and makes the hard calls.
-          But a CEO doesn&rsquo;t own the company. Every decision answers to
-          someone. Your money works the same way. You run it every day, and the
-          question underneath every decision is who you are really running it for.
-        </p>
-        <p class="quote">Run your money like it matters, because it does.</p>
+    <div class="container">
+      <figure class="figure">
+        <img src="/tme/sample-net-worth.jpg" width="1440" height="810"
+             alt="A course worksheet showing a sample family's debts and a net worth of $59,200.">
+        <figcaption>From Session 1. Every tool is worked through first with the Parkers, a made-up family, and then with your own numbers.</figcaption>
+      </figure>
+    </div>
+
+    <section class="container section" aria-labelledby="idea-title">
+      <div class="row">
+        <p class="label"><b>The idea</b>Why an executive</p>
+        <div>
+          <h2 class="statement" id="idea-title">A CEO runs the company every day, and still answers to <em>someone else.</em></h2>
+          <div class="prose">
+            <p>
+              A household works the same way. You make the calls on spending,
+              debt, saving and giving, and other people are counting on you to
+              make them well.
+            </p>
+            <p>
+              So the course treats your money the way a well-run organization
+              treats its own. Each session ends with the same question: who are
+              you really running this for? In the Church Edition, that answer
+              is the Owner.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="band" id="inside">
-      <div class="wrap wide">
-        <p class="eyebrow">What is inside</p>
-        <h2>Eight sessions, in the order a company is run.</h2>
-        <p class="section-lede">Every session teaches a few clear principles and then puts you to work on your own numbers. No week is theory only.</p>
-        <ol class="sessions">
-          <li class="session"><span class="num">1</span><div><h3>Take the Seat</h3><p>Own your financial picture.</p></div></li>
-          <li class="session"><span class="num">2</span><div><h3>Read the Numbers</h3><p>See where every dollar goes.</p></div></li>
-          <li class="session"><span class="num">3</span><div><h3>Write the Operating Plan</h3><p>Build a budget that works.</p></div></li>
-          <li class="session"><span class="num">4</span><div><h3>Strengthen the Balance Sheet</h3><p>Get free of debt.</p></div></li>
-          <li class="session"><span class="num">5</span><div><h3>Grow Revenue</h3><p>Increase what you earn.</p></div></li>
-          <li class="session"><span class="num">6</span><div><h3>Invest for the Long Term</h3><p>Put your money to work.</p></div></li>
-          <li class="session"><span class="num">7</span><div><h3>Manage Risk</h3><p>Protect what you have built.</p></div></li>
-          <li class="session"><span class="num">8</span><div><h3>Build the Legacy</h3><p>Give, plan and pass it on.</p></div></li>
-        </ol>
+    <section class="container section" id="course" aria-labelledby="course-title">
+      <div class="row">
+        <p class="label"><b>The course</b>Eight sessions</p>
+        <div>
+          <h2 class="statement" id="course-title">Eight sessions, in the order a company is run.</h2>
+          <div class="prose">
+            <p>
+              Each session teaches a few principles, gives you one tool, and
+              asks for about an hour of work on your own numbers. Each one ends
+              with something to finish in the next 48 hours.
+            </p>
+          </div>
+          <ol class="contents">
+            <li><span class="n">01</span><span class="t">Take the Seat</span><span class="s">Own your financial picture</span></li>
+            <li><span class="n">02</span><span class="t">Read the Numbers</span><span class="s">See where every dollar goes</span></li>
+            <li><span class="n">03</span><span class="t">Write the Operating Plan</span><span class="s">Build a budget that works</span></li>
+            <li><span class="n">04</span><span class="t">Strengthen the Balance Sheet</span><span class="s">Get free of debt</span></li>
+            <li><span class="n">05</span><span class="t">Grow Revenue</span><span class="s">Increase what you earn</span></li>
+            <li><span class="n">06</span><span class="t">Invest for the Long Term</span><span class="s">Put your money to work</span></li>
+            <li><span class="n">07</span><span class="t">Manage Risk</span><span class="s">Protect what you have built</span></li>
+            <li><span class="n">08</span><span class="t">Build the Legacy</span><span class="s">Give, plan and pass it on</span></li>
+          </ol>
+          <p class="footnote">After Session 8, a short monthly money meeting keeps the plan current.</p>
+        </div>
       </div>
     </section>
 
-    <section class="band band-muted">
-      <div class="wrap wide">
-        <p class="eyebrow">How it works</p>
-        <h2>Learn it, then do it, the same week.</h2>
-        <ul class="steps">
-          <li class="step"><h3>Watch the teaching</h3><p>Steve teaches each session on video, with worked examples from a made-up family so you can see every number in action.</p></li>
-          <li class="step"><h3>Use the tool</h3><p>Each session has one main tool. You spend about an hour filling it in with your own numbers, not a sample.</p></li>
-          <li class="step"><h3>Get a quick win</h3><p>Every session ends with one thing to do in the next 48 hours, and a monthly money meeting that keeps going after the course ends.</p></li>
-        </ul>
-        <figure>
-          <img src="/tme/sample-net-worth.jpg" width="1440" height="810" loading="lazy"
-               alt="A worksheet from the course showing a sample family's total debts and a net worth of $59,200.">
-          <figcaption>From Session 1: a net worth worksheet, worked through with the Parkers, a made-up family.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="band">
-      <div class="wrap wide">
-        <p class="eyebrow">Two editions</p>
-        <h2>One system, built for where you are.</h2>
-        <div class="editions-wide">
-          <article class="edition-card">
-            <span class="chip chip-church">Church Edition</span>
-            <h3>For churches, small groups and couples</h3>
-            <p>Everything in the core course, grounded in what Scripture says about money and stewardship.</p>
+    <section class="container section" id="editions" aria-labelledby="editions-title">
+      <div class="row">
+        <p class="label"><b id="editions-title">Two editions</b>Same course, two settings</p>
+        <div class="editions">
+          <div>
+            <h3>Church Edition</h3>
+            <p class="for">For churches, small groups and couples</p>
+            <p class="desc">The full course, with teaching from Scripture woven through it, built for groups that meet together.</p>
             <ul>
               <li>A companion video from Steve for each group gathering</li>
-              <li>A group guide with discussion questions and leader notes</li>
-              <li>Short reflections that open and close each home session</li>
+              <li>A group guide with questions and leader notes</li>
+              <li>Short reflections that open and close each session</li>
             </ul>
-          </article>
-          <article class="edition-card">
-            <span class="chip chip-workplace">Workplace Edition</span>
-            <h3>For employers who want to help their people</h3>
-            <p>The same eight sessions, practical and plain spoken, offered as a benefit through work.</p>
+          </div>
+          <div>
+            <h3>Workplace Edition</h3>
+            <p class="for">For employers who want to help their people</p>
+            <p class="desc">The same eight sessions, practical and faith-neutral, offered to employees as a benefit.</p>
             <ul>
               <li>The full course and every tool</li>
-              <li>People work at their own pace on their own numbers</li>
-              <li>A simple way to give your team real financial footing</li>
+              <li>Self-paced, on each person's own numbers</li>
+              <li>Simple to offer to a whole team</li>
             </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="band band-navy">
-      <div class="wrap wide">
-        <p class="eyebrow" style="color: var(--gold-rule);">Your teacher</p>
-        <h2>Steve Smith</h2>
-        <p class="section-lede">
-          Steve oversees the operations and finances of a large ministry. For
-          years he has also taught personal finance, mostly in churches, and has
-          been invited to lead seminars for ministries and for an organization of
-          1,500 employees. The Money Executive brings what he has learned running
-          budgets at work, and teaching families and teams, into one course for
-          the kitchen table.
-        </p>
-        <ul class="facts">
-          <li><strong>12 years</strong><span>in a row under budget, with his team</span></li>
-          <li><strong>$15M+</strong><span>in property purchases and renovations led</span></li>
-          <li><strong>160+</strong><span>employees led today</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="band">
-      <div class="wrap wide"><div style="max-width: 44rem;">
-        <p class="eyebrow">Questions</p>
-        <h2>Before you join</h2>
-        <div class="faq">
-          <details><summary>When does it open?</summary><p>In 2027. People on the waitlist hear first.</p></details>
-          <details><summary>What will it cost?</summary><p>Pricing for both editions will be announced before launch, and the waitlist will see it first.</p></details>
-          <details><summary>Do I need to be a person of faith?</summary><p>No. The core course is practical and works for anyone. The Church Edition adds biblical teaching for groups.</p></details>
-          <details><summary>Can my church or company offer it to a group?</summary><p>Yes. That is what the two editions are for. Choose your edition on the form below so you hear about the right one.</p></details>
-        </div>
-      </div></div>
-    </section>
-
-    <div class="wrap wide signup-band" id="waitlist">
-      <section class="signup" aria-labelledby="signup-title">
-      <form id="waitlist-form" novalidate>
-        <h2 id="signup-title">Hear first when it opens.</h2>
-        <p class="note">Join the waitlist and you will get one email when The Money Executive launches.</p>
-        <fieldset>
-          <legend>Which edition interests you?</legend>
-          <div class="choices">
-            <label class="choice"><input type="radio" name="edition" value="church"><span>Church</span></label>
-            <label class="choice"><input type="radio" name="edition" value="workplace"><span>Workplace</span></label>
-            <label class="choice"><input type="radio" name="edition" value="both"><span>Both</span></label>
           </div>
-        </fieldset>
-        <div class="row">
-          <input type="email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required>
-          <button type="submit">Join the waitlist</button>
         </div>
-        <p class="error" role="alert" hidden></p>
-        <p class="fine">No spam. Unsubscribe anytime.</p>
-      </form>
-      <div class="done" role="status" hidden>
-        <h2>You are on the list.</h2>
-        <p class="note">Watch your inbox for a note from Steve when The Money Executive opens.</p>
       </div>
     </section>
-    </div>
+
+    <section class="steve" id="steve" aria-label="About Steve Smith">
+      <div class="container">
+        <div class="portrait">
+          <img src="/tme/steve-portrait.jpg" width="900" height="1146" loading="lazy" alt="Steve Smith">
+        </div>
+        <div class="note">
+          <div class="rule"></div>
+          <p class="big">
+            I oversee the operations and finances of a large ministry, and with
+            a faithful team we have finished under budget twelve years in a row.
+            <span>For years I have also taught personal finance, mostly in
+            churches, and for ministries and once for an organization of 1,500
+            employees.</span> This course is that teaching, built for your
+            kitchen table.
+          </p>
+          <p class="sig"><b>Steve Smith</b>Savage Executive</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section" aria-labelledby="qa-title">
+      <div class="row">
+        <p class="label"><b id="qa-title">Questions</b>Before you join</p>
+        <div class="qa">
+          <div><h3>When does it open?</h3><p>In 2027. People on the waitlist hear first.</p></div>
+          <div><h3>What will it cost?</h3><p>Pricing for both editions will be announced before launch, and the waitlist will see it first.</p></div>
+          <div><h3>Do I need to be a person of faith?</h3><p>No. The core course is practical and works for anyone. The Church Edition adds biblical teaching for groups.</p></div>
+          <div><h3>Can my church or company offer it to a group?</h3><p>Yes, that is what the two editions are for. Tell us which one interests you when you join.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container closing" id="waitlist" aria-labelledby="close-title">
+      <div class="grid">
+        <h2 id="close-title">Hear first when it <em>opens.</em></h2>
+        <div>
+          <form class="waitlist-form" novalidate>
+            <fieldset class="editions-pick">
+              <legend>Which edition interests you?</legend>
+              <label><input type="radio" name="edition" value="church"> Church</label>
+              <label><input type="radio" name="edition" value="workplace"> Workplace</label>
+              <label><input type="radio" name="edition" value="both"> Both</label>
+            </fieldset>
+            <div class="field">
+              <input type="email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required>
+              <button type="submit">Join the waitlist</button>
+            </div>
+            <p class="form-error" role="alert" hidden></p>
+            <p class="form-note">One email at launch, with pricing for both editions.</p>
+          </form>
+          <div class="form-done" role="status" hidden>
+            <h3>You are on the list.</h3>
+            <p>Watch for a note from Steve when The Money Executive opens.</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="wrap wide">
-    <p>The Money Executive is a program of <a href="https://savageexecutive.com">Savage Executive</a>. &copy; <span id="year">2026</span> Savage Executive.</p>
+  <footer class="container">
+    <div class="foot">
+      <p>The Money Executive is a program of <a href="https://savageexecutive.com">Savage Executive</a>.</p>
+      <p>&copy; <span class="year">2026</span> Savage Executive</p>
+    </div>
   </footer>
 
   <script>
     (function () {
-      var form = document.getElementById("waitlist-form");
-      var done = document.querySelector(".done");
-      var error = form.querySelector(".error");
-      var button = form.querySelector("button");
-      document.getElementById("year").textContent = new Date().getFullYear();
-
-      form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        var email = form.email.value.trim();
-        var picked = form.querySelector('input[name="edition"]:checked');
-        error.hidden = true;
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          error.textContent = "Please enter a valid email address.";
-          error.hidden = false;
-          form.email.focus();
-          return;
-        }
-        button.disabled = true;
-        button.textContent = "Sending...";
-        fetch("/api/money-executive-waitlist", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email: email, edition: picked ? picked.value : undefined })
-        })
-          .then(function (res) {
-            if (!res.ok) throw new Error("failed");
-            form.hidden = true;
-            done.hidden = false;
-          })
-          .catch(function () {
-            error.textContent = "That did not go through. Please try again in a moment.";
+      document.querySelectorAll(".year").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+      document.querySelectorAll(".waitlist-form").forEach(function (form) {
+        var done = form.nextElementSibling;
+        var error = form.querySelector(".form-error");
+        var button = form.querySelector("button");
+        var label = button.textContent;
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var email = form.email.value.trim();
+          var picked = form.querySelector('input[name="edition"]:checked');
+          error.hidden = true;
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            error.textContent = "Please enter a valid email address.";
             error.hidden = false;
-            button.disabled = false;
-            button.textContent = "Join the waitlist";
-          });
+            form.email.focus();
+            return;
+          }
+          button.disabled = true;
+          button.textContent = "Sending...";
+          fetch("/api/money-executive-waitlist", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: email, edition: picked ? picked.value : undefined })
+          })
+            .then(function (res) {
+              if (!res.ok) throw new Error("failed");
+              form.hidden = true;
+              done.hidden = false;
+            })
+            .catch(function () {
+              error.textContent = "That did not go through. Please try again in a moment.";
+              error.hidden = false;
+              button.disabled = false;
+              button.textContent = label;
+            });
+        });
       });
     })();
   </script>
