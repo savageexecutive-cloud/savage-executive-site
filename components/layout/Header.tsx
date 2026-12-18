@@ -4,6 +4,12 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { NAV_LINKS } from "@/lib/constants";
 
+// The Money Executive page is a static file served by a rewrite, so it needs a
+// full page load rather than client-side navigation.
+function isStaticPage(href: string) {
+  return href === "/the-money-executive";
+}
+
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -29,15 +35,18 @@ export function Header() {
         </Link>
 
         <div className="hidden lg:flex items-baseline gap-10">
-          {NAV_LINKS.filter((l) => l.href !== "/briefing").map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              className="text-base text-bone/80 hover:text-gold-light transition-colors"
-            >
-              {link.label}
-            </Link>
-          ))}
+          {NAV_LINKS.filter((l) => l.href !== "/briefing").map((link) => {
+            const NavLink = isStaticPage(link.href) ? "a" : Link;
+            return (
+              <NavLink
+                key={link.label}
+                href={link.href}
+                className="text-base text-bone/80 hover:text-gold-light transition-colors"
+              >
+                {link.label}
+              </NavLink>
+            );
+          })}
           <Link
             href="/briefing"
             className="text-base text-gold-light underline decoration-1 decoration-gold/70 underline-offset-8 hover:text-bone hover:decoration-bone transition-colors"
@@ -58,16 +67,19 @@ export function Header() {
 
       <div id="mobile-nav" hidden={!mobileOpen} className="lg:hidden">
         <div className="wrap pb-10 pt-4 flex flex-col gap-5">
-          {NAV_LINKS.filter((l) => l.href !== "/briefing").map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              onClick={() => setMobileOpen(false)}
-              className="display-md text-bone"
-            >
-              {link.label}
-            </Link>
-          ))}
+          {NAV_LINKS.filter((l) => l.href !== "/briefing").map((link) => {
+            const NavLink = isStaticPage(link.href) ? "a" : Link;
+            return (
+              <NavLink
+                key={link.label}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className="display-md text-bone"
+              >
+                {link.label}
+              </NavLink>
+            );
+          })}
           <Link
             href="/briefing"
             onClick={() => setMobileOpen(false)}

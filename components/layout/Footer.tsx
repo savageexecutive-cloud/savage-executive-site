@@ -3,6 +3,7 @@ import { SITE } from "@/lib/constants";
 
 const serviceLinks = [
   { label: "Executive Pastor Bootcamp", href: "/bootcamp" },
+  { label: "The Money Executive", href: "/the-money-executive" },
   { label: "Speaking & Keynotes", href: "/speaking" },
 ];
 
@@ -71,15 +72,19 @@ export function Footer() {
             </div>
           </div>
           <nav className="grid sm:grid-cols-2 gap-x-8 gap-y-3 content-start" aria-label="Footer">
-            {links.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className="text-bone/80 hover:text-gold-light transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
+            {links.map((link) => {
+              // The Money Executive page is a static file, so it needs a full page load.
+              const FooterLink = link.href === "/the-money-executive" ? "a" : Link;
+              return (
+                <FooterLink
+                  key={link.label}
+                  href={link.href}
+                  className="text-bone/80 hover:text-gold-light transition-colors"
+                >
+                  {link.label}
+                </FooterLink>
+              );
+            })}
           </nav>
         </div>
         <p className="mt-20 text-base text-ash">
