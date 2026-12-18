@@ -11,6 +11,7 @@ export const SITE = {
 
 export const NAV_LINKS = [
   { label: "Bootcamp", href: "/bootcamp" },
+  { label: "Money Executive", href: "/the-money-executive" },
   { label: "The Briefing", href: "/briefing" },
   { label: "Podcast", href: "/podcast" },
   { label: "Writing", href: "/blog" },
