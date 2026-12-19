@@ -11,6 +11,9 @@ import { SITE } from "@/lib/constants";
  * Query params:
  *   ?draft=true  — create as draft instead of scheduling to send
  *
+ * Skips (without draft=true) when a broadcast is already sent or scheduled
+ * for the current Monday-to-Sunday week, Eastern time.
+ *
  * Optional JSON body (all fields optional):
  *   opening        — Personal 1-2 sentence intro from Steve
  *   oneThing       — Quick actionable insight or practice for the week
@@ -21,6 +24,59 @@ import { SITE } from "@/lib/constants";
  *
  * Called weekly by a Claude scheduled task.
  */
+
+const NY = "America/New_York";
+
+/** YYYY-MM-DD for a moment, in Eastern time. */
+function nyDate(d: Date): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: NY,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(d);
+}
+
+/** Monday through Sunday (Eastern) of the week containing `d`, as YYYY-MM-DD. */
+function nyWeek(d: Date): { start: string; end: string } {
+  const weekday = new Intl.DateTimeFormat("en-US", { timeZone: NY, weekday: "short" }).format(d);
+  const offset = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(weekday);
+  const day = 24 * 60 * 60 * 1000;
+  return {
+    start: nyDate(new Date(d.getTime() - offset * day)),
+    end: nyDate(new Date(d.getTime() + (6 - offset) * day)),
+  };
+}
+
+/**
+ * The Briefing goes out at most once a week. Returns the subject of a broadcast
+ * already sent or scheduled for this Monday-to-Sunday week, if there is one.
+ * Hand-written issues scheduled in Kit (such as the Field Notes) count too.
+ */
+async function broadcastThisWeek(kitApiSecret: string, now: Date): Promise<string | null> {
+  const listRes = await fetch(
+    `https://api.convertkit.com/v3/broadcasts?api_secret=${kitApiSecret}`
+  );
+  if (!listRes.ok) {
+    throw new Error(`Kit broadcast list failed (${listRes.status})`);
+  }
+  const { broadcasts } = (await listRes.json()) as { broadcasts: { id: number }[] };
+  const recent = [...broadcasts].sort((a, b) => b.id - a.id).slice(0, 20);
+  const { start, end } = nyWeek(now);
+
+  for (const { id } of recent) {
+    const res = await fetch(
+      `https://api.convertkit.com/v3/broadcasts/${id}?api_secret=${kitApiSecret}`
+    );
+    if (!res.ok) continue;
+    const { broadcast } = await res.json();
+    const when = broadcast?.send_at || broadcast?.published_at;
+    if (!when) continue; // unscheduled draft
+    const date = nyDate(new Date(when));
+    if (date >= start && date <= end) return broadcast.subject ?? `broadcast ${id}`;
+  }
+  return null;
+}
 
 interface BriefingBody {
   opening?: string;
@@ -47,6 +103,19 @@ export async function POST(req: NextRequest) {
         { error: "KIT_API_SECRET not configured" },
         { status: 500 }
       );
+    }
+
+    const isDraftRequest = req.nextUrl.searchParams.get("draft") === "true";
+
+    // One email a week: never schedule a second Briefing in the same week.
+    if (!isDraftRequest) {
+      const existing = await broadcastThisWeek(kitApiSecret, new Date());
+      if (existing) {
+        return NextResponse.json({
+          skipped: true,
+          reason: `A Briefing is already sent or scheduled this week: "${existing}".`,
+        });
+      }
     }
 
     // Parse optional body fields for newsletter sections
@@ -101,7 +170,7 @@ export async function POST(req: NextRequest) {
     }
 
     const postUrl = `${SITE.url}/blog/${latest.slug}`;
-    const isDraft = req.nextUrl.searchParams.get("draft") === "true";
+    const isDraft = isDraftRequest;
 
     // Build the email content
     const subject = `${latest.title} — The Briefing`;
