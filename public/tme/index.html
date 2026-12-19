@@ -90,6 +90,9 @@
   .on-navy .field button:hover { background: #D8B23A; }
   .on-navy .form-error { color: #F2C9B8; }
   .on-navy .form-done h3 { color: var(--on-navy); }
+  .gift-link { display: inline-block; margin-top: 1rem; padding: 0.85rem 1.4rem; font-size: 0.9375rem; font-weight: 600; text-decoration: none; border-radius: 2px; }
+  .on-navy .gift-link { background: var(--gold-rule); color: var(--navy); }
+  .on-paper .gift-link { background: var(--navy); color: var(--on-navy); }
   .hero .waitlist-form, .hero .form-done { margin-top: 2.25rem; }
 
   .on-paper .field input[type="email"] { background: var(--surface); border: 1px solid var(--line-strong); color: var(--navy); }
@@ -188,6 +191,10 @@
   .close-grid h2 { font-weight: 400; font-size: clamp(2.5rem, 5.2vw, 4.25rem); line-height: 1.04; letter-spacing: -0.02em; }
   .close-grid h2 em { color: var(--gold-deep); }
   .close-grid .intro { margin-top: 1.25rem; max-width: 30rem; }
+  .gift { margin: 2.5rem 0 0; display: grid; grid-template-columns: 9rem 1fr; gap: 1.75rem; align-items: center; max-width: 32rem; padding-top: 2rem; border-top: 1px solid var(--line-strong); }
+  .gift img { width: 100%; border: 1px solid var(--line); box-shadow: 0 18px 36px -22px rgba(19, 35, 58, 0.45); transform: rotate(-2deg); }
+  .gift figcaption { font-size: 0.9375rem; line-height: 1.55; }
+  .gift figcaption b { display: block; margin: 0.4rem 0 0.25rem; font-family: var(--display); font-weight: 500; font-size: 1.375rem; color: var(--navy); }
   .editions-pick { border: 0; margin: 0 0 1.25rem; padding: 0; }
   .editions-pick legend { padding: 0; font-size: 0.875rem; font-weight: 600; color: var(--navy); margin-bottom: 0.625rem; }
   .editions-pick .opts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
@@ -233,11 +240,12 @@
             <button type="submit">Join the waitlist</button>
           </div>
           <p class="form-error" role="alert" hidden></p>
-          <p class="form-note">One email when it opens. Nothing else.</p>
+          <p class="form-note">Join and get The $3 Million Check free today: a five-minute household scorecard that shows what to fix first.</p>
         </form>
         <div class="form-done" hidden>
           <h3>You are on the list.</h3>
-          <p>We will email you when The Money Executive opens.</p>
+          <p>Your copy of The $3 Million Check is ready. We will email you when The Money Executive opens.</p>
+          <a class="gift-link" href="/tme/the-3-million-check.pdf" download>Download The $3 Million Check</a>
         </div>
       </div>
 
@@ -354,6 +362,10 @@
           <div>
             <h2>Take the seat <em>in 2027.</em></h2>
             <p class="intro">Join the waitlist and you will hear first when the course opens, with pricing for both editions.</p>
+            <figure class="gift">
+              <img src="/tme/the-3-million-check-cover.jpg" width="816" height="1056" alt="The $3 Million Check, page one" loading="lazy">
+              <figcaption><span class="label">Free when you join</span><b>The $3 Million Check</b>Ten questions, about five minutes, and the one area of your household to fix first.</figcaption>
+            </figure>
           </div>
           <div class="on-paper">
             <form class="waitlist-form" novalidate>
@@ -370,11 +382,12 @@
                 <button type="submit">Join the waitlist</button>
               </div>
               <p class="form-error" role="alert" hidden></p>
-              <p class="form-note">One email at launch. Nothing else.</p>
+              <p class="form-note">Join and get The $3 Million Check free today: a five-minute household scorecard that shows what to fix first.</p>
             </form>
             <div class="form-done" hidden>
               <h3>You are on the list.</h3>
-              <p>We will email you when The Money Executive opens.</p>
+              <p>Your copy of The $3 Million Check is ready. We will email you when The Money Executive opens.</p>
+          <a class="gift-link" href="/tme/the-3-million-check.pdf" download>Download The $3 Million Check</a>
             </div>
           </div>
         </div>

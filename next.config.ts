@@ -13,11 +13,18 @@ const MONEY_EXECUTIVE_HOST = [
 ];
 
 const nextConfig: NextConfig = {
+  async headers() {
+    // Keep the waitlist gift out of search results.
+    return [
+      { source: "/tme/the-3-million-check.pdf", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      { source: "/the-3-million-check.pdf", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+    ];
+  },
   async redirects() {
     return [
       { source: "/services", destination: "/bootcamp", permanent: true },
       {
-        source: "/:path((?!tme/|api/money-executive-waitlist|_next/|favicon\\.ico$).+)",
+        source: "/:path((?!tme/|api/money-executive-waitlist|_next/|favicon\\.ico$|the-3-million-check\\.pdf$).+)",
         has: MONEY_EXECUTIVE_HOST,
         destination: "/",
         permanent: false,
@@ -29,6 +36,8 @@ const nextConfig: NextConfig = {
       beforeFiles: [
         { source: "/", has: MONEY_EXECUTIVE_HOST, destination: "/tme/index.html" },
         { source: "/favicon.ico", has: MONEY_EXECUTIVE_HOST, destination: "/tme/tme-favicon-32.png" },
+        // Waitlist gift. The link goes out only in the Kit welcome email.
+        { source: "/the-3-million-check.pdf", has: MONEY_EXECUTIVE_HOST, destination: "/tme/the-3-million-check.pdf" },
         { source: "/the-money-executive", destination: "/tme/index.html" },
       ],
       afterFiles: [
