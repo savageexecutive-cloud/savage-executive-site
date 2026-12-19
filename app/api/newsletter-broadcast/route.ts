@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAllPosts } from "@/lib/blog";
 import { SITE } from "@/lib/constants";
+import { fieldNoteHtml, fieldNoteSubject, isFieldNote } from "@/lib/briefing-field-note";
 
 /**
  * POST /api/newsletter-broadcast
@@ -10,6 +11,9 @@ import { SITE } from "@/lib/constants";
  *
  * Query params:
  *   ?draft=true  — create as draft instead of scheduling to send
+ *
+ * Field Notes body (title, opening, oneThing, question, scripture?) creates a
+ * Kit draft in the Field Notes format instead, for Steve to approve.
  *
  * Skips (without draft=true) when a broadcast is already sent or scheduled
  * for the current Monday-to-Sunday week, Eastern time.
@@ -107,17 +111,6 @@ export async function POST(req: NextRequest) {
 
     const isDraftRequest = req.nextUrl.searchParams.get("draft") === "true";
 
-    // One email a week: never schedule a second Briefing in the same week.
-    if (!isDraftRequest) {
-      const existing = await broadcastThisWeek(kitApiSecret, new Date());
-      if (existing) {
-        return NextResponse.json({
-          skipped: true,
-          reason: `A Briefing is already sent or scheduled this week: "${existing}".`,
-        });
-      }
-    }
-
     // Parse optional body fields for newsletter sections
     let body: BriefingBody = {};
     try {
@@ -127,6 +120,48 @@ export async function POST(req: NextRequest) {
       }
     } catch {
       // Body is optional — ignore parse errors
+    }
+
+    // One email a week: never schedule a second Briefing in the same week.
+    if (!isDraftRequest && !isFieldNote(body)) {
+      const existing = await broadcastThisWeek(kitApiSecret, new Date());
+      if (existing) {
+        return NextResponse.json({
+          skipped: true,
+          reason: `A Briefing is already sent or scheduled this week: "${existing}".`,
+        });
+      }
+    }
+
+    // Field Notes issue: body carries title, opening, oneThing, question
+    // (and optional scripture). Always saved as a Kit draft for Steve to
+    // approve and schedule; never sent automatically.
+    if (isFieldNote(body)) {
+      const subject = fieldNoteSubject(body);
+      const kitRes = await fetch("https://api.convertkit.com/v3/broadcasts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          api_secret: kitApiSecret,
+          subject,
+          content: fieldNoteHtml(body, SITE.url),
+          description: `Briefing draft: ${body.title.trim()}`,
+          public: false,
+        }),
+      });
+      if (!kitRes.ok) {
+        const err = await kitRes.text();
+        console.error(`[Newsletter] Kit Field Notes draft failed (${kitRes.status}):`, err);
+        return NextResponse.json(
+          { error: "Failed to create draft", details: err },
+          { status: 502 }
+        );
+      }
+      const { broadcast } = await kitRes.json();
+      return NextResponse.json({
+        success: true,
+        broadcast: { id: broadcast.id, subject: broadcast.subject, mode: "draft" },
+      });
     }
 
     // Get the most recent blog post
