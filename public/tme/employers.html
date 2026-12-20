@@ -271,9 +271,9 @@
 <body>
   <header class="hero on-navy">
     <div class="container topbar">
-      <a href="/" aria-label="The Money Executive, home"><img src="/tme/tme-lockup-reverse.svg" width="382" height="64" alt="The Money Executive"></a>
+      <a href="/" data-tme="/" aria-label="The Money Executive, home"><img src="/tme/tme-lockup-reverse.svg" width="382" height="64" alt="The Money Executive"></a>
       <nav aria-label="Page">
-        <a class="hide-sm" href="/">The program</a>
+        <a class="hide-sm" href="/" data-tme="/">The program</a>
         <a class="hide-sm" href="#estimate">Run the numbers</a>
         <a class="cta" href="#get">Get the worksheet</a>
       </nav>
@@ -342,7 +342,8 @@
             <h3>Your worksheet is ready.</h3>
             <p>Print it, or bring it to your next leadership meeting.</p>
             <a class="gift-link" href="/tme/what-money-stress-costs-your-company.pdf" download>Download the worksheet</a>
-            <p class="also">For your team: send them to <a href="/">themoneyexecutive.com</a>, where each person can get The $3 Million Check free, a five-minute household scorecard.</p>
+            <p class="also">For your team: send them to <a href="/" data-tme="/">themoneyexecutive.com</a>, where each person can get The $3 Million Check free, a five-minute household scorecard.</p>
+          <p class="also">Know a pastor, or serve on a church staff or board? Point them to <a href="/churches" data-tme="/churches">The Money Health of Your Church</a>, a free checkup for pastors.</p>
           </div>
         </div>
         <div class="note" style="align-self:center">
@@ -355,13 +356,20 @@
 
   <footer class="container">
     <div class="foot">
-      <p>The Money Executive is a program of <a href="https://savageexecutive.com">Savage Executive</a>. <a href="/">See the program</a>.</p>
+      <p>The Money Executive is a program of <a href="https://savageexecutive.com">Savage Executive</a>. <a href="/" data-tme="/">See the program</a>.</p>
       <p>&copy; <span class="year">2026</span> Savage Executive</p>
     </div>
   </footer>
 
   <script>
     (function () {
+      // themoneyexecutive.com serves these pages at /, /churches and /employers.
+      // Everywhere else (savageexecutive.com, previews) they live under /the-money-executive.
+      var onTME = /(^|\.)themoneyexecutive\.com$/.test(location.hostname);
+      document.querySelectorAll("a[data-tme]").forEach(function (a) {
+        var path = a.getAttribute("data-tme");
+        a.setAttribute("href", onTME ? path : "/the-money-executive" + (path === "/" ? "" : path));
+      });
       document.querySelectorAll(".year").forEach(function (el) { el.textContent = new Date().getFullYear(); });
       var params = new URLSearchParams(location.search);
       var source = params.get("utm_source") || params.get("src") || (document.referrer ? new URL(document.referrer).hostname : "direct");
