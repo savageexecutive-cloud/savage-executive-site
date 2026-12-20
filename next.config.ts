@@ -18,13 +18,16 @@ const nextConfig: NextConfig = {
     return [
       { source: "/tme/the-3-million-check.pdf", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
       { source: "/the-3-million-check.pdf", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      // Leader gifts: shown only after a pastor or employer signs up.
+      { source: "/tme/the-money-health-of-your-church.pdf", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      { source: "/tme/what-money-stress-costs-your-company.pdf", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
     ];
   },
   async redirects() {
     return [
       { source: "/services", destination: "/bootcamp", permanent: true },
       {
-        source: "/:path((?!tme/|api/money-executive-waitlist|_next/|favicon\\.ico$|the-3-million-check\\.pdf$).+)",
+        source: "/:path((?!tme/|api/money-executive-waitlist|_next/|favicon\\.ico$|the-3-million-check\\.pdf$|churches$|employers$).+)",
         has: MONEY_EXECUTIVE_HOST,
         destination: "/",
         permanent: false,
@@ -39,6 +42,11 @@ const nextConfig: NextConfig = {
         // Waitlist gift. The link goes out only in the Kit welcome email.
         { source: "/the-3-million-check.pdf", has: MONEY_EXECUTIVE_HOST, destination: "/tme/the-3-million-check.pdf" },
         { source: "/the-money-executive", destination: "/tme/index.html" },
+        // Leader pages: pastors and employers, each with its own Kit tag.
+        { source: "/churches", has: MONEY_EXECUTIVE_HOST, destination: "/tme/churches.html" },
+        { source: "/employers", has: MONEY_EXECUTIVE_HOST, destination: "/tme/employers.html" },
+        { source: "/the-money-executive/churches", destination: "/tme/churches.html" },
+        { source: "/the-money-executive/employers", destination: "/tme/employers.html" },
       ],
       afterFiles: [
         { source: "/workspace", destination: `${WORKSPACE}/workspace` },
