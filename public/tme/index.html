@@ -475,6 +475,10 @@
         a.setAttribute("href", onTME ? path : "/the-money-executive" + (path === "/" ? "" : path));
       });
       document.querySelectorAll(".year").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+      // Where this visitor came from, saved to Kit with the signup:
+      // utm_source, then ?src=, then the referring site.
+      var params = new URLSearchParams(window.location.search);
+      var source = params.get("utm_source") || params.get("src") || (document.referrer ? new URL(document.referrer).hostname : "direct");
       document.querySelectorAll(".waitlist-form").forEach(function (form) {
         var done = form.nextElementSibling;
         var error = form.querySelector(".form-error");
@@ -496,7 +500,7 @@
           fetch("/api/money-executive-waitlist", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email: email, edition: picked ? picked.value : undefined })
+            body: JSON.stringify({ email: email, edition: picked ? picked.value : undefined, source: source })
           })
             .then(function (res) {
               if (!res.ok) throw new Error("failed");
