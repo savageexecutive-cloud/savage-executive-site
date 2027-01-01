@@ -26,6 +26,22 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/services", destination: "/bootcamp", permanent: true },
+      // Short addresses people can type after a Short or TikTok, where links
+      // can't be clicked. Each lands on its page tagged src=shorts, so the
+      // signup's source is saved in Kit. Listed before the catch-all below.
+      ...[
+        ["/pastors", "/churches?src=shorts"],
+        ["/pastor", "/churches?src=shorts"],
+        ["/church", "/churches?src=shorts"],
+        ["/business", "/employers?src=shorts"],
+        ["/employer", "/employers?src=shorts"],
+        ["/check", "/?src=shorts"],
+      ].map(([source, destination]) => ({
+        source,
+        has: MONEY_EXECUTIVE_HOST,
+        destination,
+        permanent: false,
+      })),
       {
         source: "/:path((?!tme/|api/money-executive-waitlist|_next/|favicon\\.ico$|the-3-million-check\\.pdf$|churches$|employers$).+)",
         has: MONEY_EXECUTIVE_HOST,
